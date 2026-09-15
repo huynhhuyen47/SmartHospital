@@ -56,7 +56,7 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
           NavigationDestination(
             icon: Icon(Icons.smart_toy_outlined),
             selectedIcon: Icon(Icons.smart_toy),
-            label: 'Bác sĩ AI',
+            label: 'Trợ lý AI',
           ),
           NavigationDestination(
             icon: Icon(Icons.person_outline),
