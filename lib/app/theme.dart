@@ -1,7 +1,9 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
+
+import '../shared/theme/app_colors.dart';
 
 class AppTheme {
-  static const Color primaryColor = Color(0xFF0077B6);
+  static const Color primaryColor = AppColors.primary;
 
   static ThemeData get lightTheme {
     return ThemeData(
@@ -10,13 +12,15 @@ class AppTheme {
         seedColor: primaryColor,
         primary: primaryColor,
       ),
-      scaffoldBackgroundColor: const Color(0xFFF8F9FA),
+      scaffoldBackgroundColor: AppColors.background,
       appBarTheme: const AppBarTheme(
         centerTitle: true,
         elevation: 0,
+        backgroundColor: AppColors.primary,
+        foregroundColor: Colors.white,
       ),
       cardTheme: CardThemeData(
-        elevation: 1,
+        elevation: 2,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
         ),
