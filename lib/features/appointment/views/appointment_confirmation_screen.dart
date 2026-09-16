@@ -26,7 +26,6 @@ class _AppointmentConfirmationScreenState
       setState(() {});
     });
   }
-
   @override
   void dispose() {
     _symptomController.dispose();
