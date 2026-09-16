@@ -2,7 +2,9 @@
   final String id;
   final String name;
   final String department;
-  final String clinicRoom;
+  final String specialty;
+  final String degree; // học vị: BSCK II, Ths.BS
+  final String clinicRoom; // Phòng khám
   final int experienceYears;
   final String avatarUrl;
   final double consultationFee;
@@ -11,28 +13,35 @@
     required this.id,
     required this.name,
     required this.department,
+    required this.specialty,
+    required this.degree,
     required this.clinicRoom,
     required this.experienceYears,
     required this.avatarUrl,
     required this.consultationFee,
   });
 
-  factory DoctorModel.fromMap(Map<String, dynamic> map, String id) {
+  factory DoctorModel.fromJson(Map<String, dynamic> json) {
     return DoctorModel(
-      id: id,
-      name: map['name'] ?? '',
-      department: map['department'] ?? '',
-      clinicRoom: map['clinicRoom'] ?? '',
-      experienceYears: (map['experienceYears'] ?? 0) as int,
-      avatarUrl: map['avatarUrl'] ?? '',
-      consultationFee: (map['consultationFee'] ?? 0.0).toDouble(),
+      id: json['id'] ?? '',
+      name: json['name'] ?? '',
+      department: json['department'] ?? '',
+      specialty: json['specialty'] ?? '',
+      degree: json['degree'] ?? '',
+      clinicRoom: json['clinicRoom'] ?? '',
+      experienceYears: json['experienceYears'] ?? 0,
+      avatarUrl: json['avatarUrl'] ?? '',
+      consultationFee: (json['consultationFee'] ?? 0).toDouble(),
     );
   }
 
   Map<String, dynamic> toMap() {
     return {
+      'id': id,
       'name': name,
       'department': department,
+      'specialty': specialty,
+      'degree': degree,
       'clinicRoom': clinicRoom,
       'experienceYears': experienceYears,
       'avatarUrl': avatarUrl,
