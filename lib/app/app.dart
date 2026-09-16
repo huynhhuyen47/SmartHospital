@@ -14,7 +14,6 @@ class SmartHospitalApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
       initialRoute: AppRoutes.main,
-      home: new AppointmentTicketScreen(),
       onGenerateRoute: AppRoutes.onGenerateRoute,
     );
   }
