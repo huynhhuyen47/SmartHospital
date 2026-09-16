@@ -59,5 +59,4 @@
         <!-- Google Play Services (Maps + Location) -->
         <package android:name="com.google.android.gms"/>
     </queries>
-
 </manifest>
