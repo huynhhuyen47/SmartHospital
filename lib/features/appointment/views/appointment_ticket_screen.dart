@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import '../../../models/appointment_model.dart';
-import '../controllers/appointment_ticket_controller.dart'; // Import Controller vừa tạo
+import '../../../shared/theme/app_colors.dart';
+import '../controllers/appointment_ticket_controller.dart';
 
 class AppointmentTicketScreen extends StatefulWidget {
   const AppointmentTicketScreen({super.key});
@@ -12,11 +13,10 @@ class AppointmentTicketScreen extends StatefulWidget {
 }
 
 class _AppointmentTicketScreenState extends State<AppointmentTicketScreen> {
-  static const Color _green = Color(0xFF2E7D32);
-
+  static const Color _green = AppColors.primaryDark;
   // Khởi tạo Controller
   final AppointmentTicketController _controller = AppointmentTicketController();
-  int unreadNotifications = 1;
+  int unreadNotifications = 0;
 
   @override
   void didChangeDependencies() {
@@ -40,6 +40,10 @@ class _AppointmentTicketScreenState extends State<AppointmentTicketScreen> {
         child: ListenableBuilder(
             listenable: _controller,
             builder: (context, child) {
+              if (_controller.appointment == null) {
+                return _buildEmptyState(context);
+              }
+
               final data = _controller.appointment!;
 
               return Column(
@@ -47,7 +51,7 @@ class _AppointmentTicketScreenState extends State<AppointmentTicketScreen> {
                   _buildHeader(context),
                   Expanded(
                     child: Container(
-                      color: const Color(0xFFF4FBF4),
+                      color: AppColors.background,
                       child: SingleChildScrollView(
                         padding: const EdgeInsets.all(16),
                         child: Container(
@@ -129,7 +133,7 @@ class _AppointmentTicketScreenState extends State<AppointmentTicketScreen> {
                   right: -2,
                   child: Container(
                     padding: const EdgeInsets.all(4),
-                    decoration: const BoxDecoration(color: Colors.red, shape: BoxShape.circle),
+                    decoration: const BoxDecoration(color: AppColors.danger, shape: BoxShape.circle),
                     child: Text(unreadNotifications.toString(), style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold)),
                   ),
                 ),
@@ -142,8 +146,33 @@ class _AppointmentTicketScreenState extends State<AppointmentTicketScreen> {
     );
   }
 
-  Widget _buildCodeCard(BuildContext context, AppointmentModel data) {
-    const double buttonWidth = 115.0;
+  Widget _buildEmptyState(BuildContext context) {
+    return Column(
+      children: [
+        _buildHeader(context),
+        Expanded(
+          child: Container(
+            color: AppColors.background,
+            child: Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.event_busy, size: 72, color: Colors.grey.shade400),
+                  const SizedBox(height: 16),
+                  Text(
+                    'Chưa có lịch hẹn nào',
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.grey.shade600),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildCodeCard(BuildContext context, AppointmentModel data) {    const double buttonWidth = 115.0;
     const double buttonHeight = 34.0;
 
     return Column(
@@ -164,7 +193,7 @@ class _AppointmentTicketScreenState extends State<AppointmentTicketScreen> {
               height: buttonHeight,
               child: Container(
                 alignment: Alignment.center,
-                decoration: BoxDecoration(color: const Color(0xFF4CAF50), borderRadius: BorderRadius.circular(20)),
+                decoration: BoxDecoration(color: AppColors.success, borderRadius: BorderRadius.circular(20)),
                 child: Text(data.status, style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold)),
               ),
             ),
@@ -188,11 +217,11 @@ class _AppointmentTicketScreenState extends State<AppointmentTicketScreen> {
               height: buttonHeight,
               child: OutlinedButton.icon(
                 onPressed: () => _showBarcodeDialog(context, data.treatmentCode),
-                icon: const Icon(Icons.qr_code, size: 15, color: Color(0xFF1976D2)),
-                label: const Text('Barcode', style: TextStyle(color: Color(0xFF1976D2), fontSize: 12, fontWeight: FontWeight.bold)),
+                icon: const Icon(Icons.qr_code, size: 15, color: AppColors.primaryDark),
+                label: const Text('Barcode', style: TextStyle(color: AppColors.primaryDark, fontSize: 12, fontWeight: FontWeight.bold)),
                 style: OutlinedButton.styleFrom(
                   backgroundColor: Colors.transparent,
-                  side: const BorderSide(color: Color(0xFF90CAF9), width: 1.5),
+                  side: const BorderSide(color: AppColors.primary, width: 1.5),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
                   padding: EdgeInsets.zero,
                 ),
@@ -208,9 +237,9 @@ class _AppointmentTicketScreenState extends State<AppointmentTicketScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFFE8F5E9),
+        color: AppColors.primaryLight,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFA5D6A7), width: 1),
+        border: Border.all(color: AppColors.primary, width: 1),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -239,8 +268,8 @@ class _AppointmentTicketScreenState extends State<AppointmentTicketScreen> {
       children: [
         Container(
             padding: const EdgeInsets.all(14),
-            decoration: const BoxDecoration(color: Color(0xFFE3F2FD), shape: BoxShape.circle),
-            child: const Icon(Icons.person, color: Color(0xFF1E88E5), size: 30)
+            decoration: const BoxDecoration(color: AppColors.primaryLight, shape: BoxShape.circle),
+            child: const Icon(Icons.person, color: AppColors.primaryDark, size: 30)
         ),
         const SizedBox(width: 16),
         Expanded(
@@ -264,7 +293,7 @@ class _AppointmentTicketScreenState extends State<AppointmentTicketScreen> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          const Icon(Icons.location_on, color: Color(0xFF1E88E5), size: 20),
+          const Icon(Icons.location_on, color: AppColors.primaryDark, size: 20),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -284,7 +313,7 @@ class _AppointmentTicketScreenState extends State<AppointmentTicketScreen> {
   Widget _buildDateTimeRow(AppointmentModel data) {
     return Row(
       children: [
-        Expanded(child: _InfoTile(icon: Icons.calendar_today, label: 'Ngày khám', value: DateFormat('dd/MM/yyyy').format(data.dateTime), iconColor: Colors.blue)),
+        Expanded(child: _InfoTile(icon: Icons.calendar_today, label: 'Ngày khám', value: DateFormat('dd/MM/yyyy').format(data.dateTime), iconColor: AppColors.primaryDark)),
         const SizedBox(width: 16),
         Expanded(child: _InfoTile(icon: Icons.access_time, label: 'Giờ khám', value: DateFormat('HH:mm').format(data.dateTime), iconColor: Colors.grey)),
       ],
@@ -295,7 +324,7 @@ class _AppointmentTicketScreenState extends State<AppointmentTicketScreen> {
     final formatter = NumberFormat.currency(locale: 'vi_VN', symbol: 'VNĐ');
     return Row(
       children: [
-        Expanded(child: _InfoTile(icon: Icons.credit_card, label: 'Phí khám', value: formatter.format(data.fee), iconColor: Colors.blue)),
+        Expanded(child: _InfoTile(icon: Icons.credit_card, label: 'Phí khám', value: formatter.format(data.fee), iconColor: AppColors.primaryDark)),
         const SizedBox(width: 16),
         const Expanded(child: _InfoTile(icon: Icons.wb_sunny_outlined, label: 'Loại ca', value: 'Sáng', iconColor: Colors.grey)),
       ],
@@ -348,7 +377,7 @@ class _AppointmentTicketScreenState extends State<AppointmentTicketScreen> {
         style: ElevatedButton.styleFrom(
           disabledBackgroundColor: Colors.grey.shade400,
           disabledForegroundColor: Colors.white,
-          backgroundColor: const Color(0xFFE53935),
+          backgroundColor: AppColors.danger,
           foregroundColor: Colors.white,
           padding: const EdgeInsets.symmetric(vertical: 14),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
@@ -358,12 +387,10 @@ class _AppointmentTicketScreenState extends State<AppointmentTicketScreen> {
     );
   }
 
-  // --- BOUNDARY LOGIC (Chỉ xử lý điều hướng & thông báo UI) ---
-
   void _showCancelDialog(BuildContext context, String appointmentId) {
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (dialogContext) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         backgroundColor: Colors.white,
         title: const Text('Xác nhận hủy lịch hẹn', textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20, color: Colors.black87)),
@@ -376,25 +403,23 @@ class _AppointmentTicketScreenState extends State<AppointmentTicketScreen> {
         actionsAlignment: MainAxisAlignment.spaceEvenly,
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Hủy', style: TextStyle(color: Colors.deepPurple, fontWeight: FontWeight.bold, fontSize: 16)),
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Hủy', style: TextStyle(color: AppColors.primaryDark, fontWeight: FontWeight.bold, fontSize: 16)),
           ),
           ElevatedButton(
             onPressed: () async {
-              Navigator.pop(context); // Đóng popup
+              Navigator.pop(dialogContext); // Đóng popup (dùng đúng context của dialog)
 
               // Gọi logic từ Controller
               bool success = await _controller.cancelAppointment();
 
               if (success && mounted) {
                 _showSuccessSnackbar();
-                Future.delayed(const Duration(milliseconds: 1500), () {
-                  if (mounted) Navigator.pop(context); // Bật ra ngoài màn hình trống
-                });
+                // Không cần Navigator.pop nữa — build() sẽ tự chuyển sang trạng thái "chưa có lịch hẹn"
               }
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFF44336),
+              backgroundColor: AppColors.danger,
               foregroundColor: Colors.white,
               elevation: 0,
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
@@ -415,7 +440,7 @@ class _AppointmentTicketScreenState extends State<AppointmentTicketScreen> {
         backgroundColor: Colors.transparent,
         content: Container(
           padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(color: const Color(0xFF2E7D32), borderRadius: BorderRadius.circular(12)),
+          decoration: BoxDecoration(color: AppColors.success, borderRadius: BorderRadius.circular(12)),
           child: const Row(
             children: [
               Icon(Icons.check_circle, color: Colors.white, size: 28),

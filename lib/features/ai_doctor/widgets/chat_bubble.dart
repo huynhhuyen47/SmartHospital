@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter_markdown/flutter_markdown.dart'; // Bổ sung thư viện này
 import '../../../models/chat_message_model.dart';
+import '../../../shared/theme/app_colors.dart';
 
 class ChatBubble extends StatelessWidget {
   final ChatMessage message;
@@ -30,7 +31,7 @@ padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 12),
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                   decoration: BoxDecoration(
-                    color: isUser ? const Color(0xFF2E7D32) : Colors.white,
+                    color: isUser ? AppColors.primaryDark : Colors.white,
                     borderRadius: BorderRadius.only(
                       topLeft: const Radius.circular(18),
                       topRight: const Radius.circular(18),
@@ -81,7 +82,7 @@ padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 12),
     return Container(
       width: 36,
       height: 36,
-      decoration: const BoxDecoration(color: Color(0xFF2E7D32), shape: BoxShape.circle),
+      decoration: const BoxDecoration(color: AppColors.primaryDark, shape: BoxShape.circle),
       child: const Icon(Icons.local_hospital_rounded, color: Colors.white, size: 20),
     );
   }

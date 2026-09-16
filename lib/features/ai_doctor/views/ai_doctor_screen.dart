@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-
+import '../../../shared/theme/app_colors.dart';
 import '../../../services/ai/gemini_service.dart';
 import '../controllers/ai_doctor_controller.dart';
 import '../widgets/chat_bubble.dart';
@@ -96,7 +96,7 @@ class _AiDoctorScreenState extends State<AiDoctorScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor:
-      const Color(0xFFF0F2F5),
+      AppColors.background,
       appBar: _buildAppBar(),
       body: Column(
         children: [
@@ -194,7 +194,7 @@ class _AiDoctorScreenState extends State<AiDoctorScreen> {
   PreferredSizeWidget _buildAppBar() {
     return AppBar(
       backgroundColor:
-      const Color(0xFF2E7D32),
+      AppColors.primaryDark,
 
       foregroundColor: Colors.white,
 
@@ -408,7 +408,7 @@ class _AiDoctorScreenState extends State<AiDoctorScreen> {
               ListTile(
                 leading: const Icon(
                   Icons.info_outline_rounded,
-                  color: Color(0xFF2E7D32),
+                  color: AppColors.primaryDark,
                 ),
 
                 title: const Text(
@@ -460,14 +460,14 @@ class _QuickActionChip
         decoration:
         BoxDecoration(
           color:
-          const Color(0xFFF1F8E9),
+          AppColors.primaryLight,
 
           borderRadius:
           BorderRadius.circular(20),
 
           border: Border.all(
             color:
-            const Color(0xFFA5D6A7),
+            AppColors.primary,
 
             width: 1,
           ),
@@ -485,7 +485,7 @@ class _QuickActionChip
               icon,
               size: 14,
               color:
-              const Color(0xFF2E7D32),
+              AppColors.primaryDark,
             ),
 
             const SizedBox(width: 4),
@@ -497,7 +497,7 @@ class _QuickActionChip
                 style: const TextStyle(
                   fontSize: 11.5,
                   color:
-                  Color(0xFF2E7D32),
+                  AppColors.primaryDark,
                   fontWeight:
                   FontWeight.w600,
                 ),

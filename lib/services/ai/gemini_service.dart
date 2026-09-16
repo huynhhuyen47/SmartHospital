@@ -158,6 +158,10 @@ Trả lời bằng tiếng Việt, ngắn gọn và dễ hiểu.
     } catch (e) {
       print('LỖI GEMINI API: $e');
 
+      assert(() {
+        print('>>> GEMINI RAW ERROR: $e');
+        return true;
+      }());
       return 'Dịch vụ đang gián đoạn, vui lòng kiểm tra mạng ạ.';
     }
   }

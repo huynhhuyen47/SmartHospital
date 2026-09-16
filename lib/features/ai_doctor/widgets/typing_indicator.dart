@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/theme/app_colors.dart';
 
 class TypingIndicator extends StatefulWidget {
   const TypingIndicator({super.key});
@@ -57,7 +58,7 @@ class _TypingIndicatorState extends State<TypingIndicator>
             width: 36,
             height: 36,
             decoration: const BoxDecoration(
-              color: Color(0xFF2E7D32),
+              color: AppColors.primaryDark,
               shape: BoxShape.circle,
             ),
             child: const Icon(
@@ -98,7 +99,7 @@ class _TypingIndicatorState extends State<TypingIndicator>
                         width: 8,
                         height: 8,
                         decoration: const BoxDecoration(
-                          color: Color(0xFF2E7D32),
+                          color: AppColors.primaryDark,
                           shape: BoxShape.circle,
                         ),
                       ),

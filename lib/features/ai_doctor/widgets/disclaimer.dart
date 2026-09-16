@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/theme/app_colors.dart';
 
 class Disclaimer extends StatelessWidget {
   const Disclaimer({super.key});

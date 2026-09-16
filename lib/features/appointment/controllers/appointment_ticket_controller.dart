@@ -4,9 +4,10 @@ import '../../../models/appointment_model.dart';
 class AppointmentTicketController extends ChangeNotifier {
   AppointmentModel? appointment;
   bool isCancelling = false;
+  bool isCancelled = false;
 
   void initData(AppointmentModel? data) {
-    if (appointment == null) {
+    if (appointment == null && !isCancelled) {
       appointment = data ?? AppointmentModel(
         appointmentId: 'AP51620260919-000002',
         treatmentCode: '000007224943',
@@ -36,6 +37,8 @@ class AppointmentTicketController extends ChangeNotifier {
       await Future.delayed(const Duration(seconds: 2));
 
       isCancelling = false;
+      isCancelled = true;
+      appointment = null; // Lịch hẹn biến mất khỏi màn hình
       notifyListeners();
       return true; // Trả về true báo hiệu hủy thành công
 
