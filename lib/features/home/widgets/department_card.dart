@@ -1,10 +1,55 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
 class DepartmentCard extends StatelessWidget {
-  const DepartmentCard({super.key});
+  final String title;
+  final String? description;
+  final VoidCallback onTap;
+
+  const DepartmentCard({
+    super.key,
+    required this.title,
+    this.description,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return const SizedBox();
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.grey.shade200),
+      ),
+
+      child: ListTile(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        leading: Container(
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            color: const Color(0xFFE8F5E9),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: const Icon(
+            Icons.local_hospital_outlined,
+            color: Color(0xFF008542),
+          ),
+        ),
+
+        title: Text(
+          title,
+          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+        ),
+
+        subtitle: description != null
+            ? Text(
+                description!,
+                style: const TextStyle(fontSize: 12, color: Colors.grey),
+              )
+            : null,
+        trailing: const Icon(Icons.chevron_right, color: Colors.grey),
+        onTap: onTap,
+      ),
+    );
   }
 }
