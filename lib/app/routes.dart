@@ -6,7 +6,6 @@ import '../features/appointment/views/select_date_screen.dart';
 import '../features/appointment/views/select_department_screen.dart';
 import '../features/appointment/views/select_doctor_screen.dart';
 import '../features/appointment/views/select_patient_screen.dart';
-import '../features/appointment/views/select_date_screen.dart';
 import '../features/appointment/views/select_time_screen.dart';
 import '../features/auth/views/login_screen.dart';
 import '../features/auth/views/register_screen.dart';
