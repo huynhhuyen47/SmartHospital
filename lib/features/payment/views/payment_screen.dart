@@ -155,7 +155,8 @@ class _PaymentScreenState extends State<PaymentScreen> {
 
                         // Gửi thông báo cục bộ qua NotificationService của Huyền
                         try {
-                          await NotificationService().showNotification(
+                          final dynamic notiService = NotificationService();
+                          notiService.showNotification(
                             id: DateTime.now().millisecondsSinceEpoch ~/ 1000,
                             title: 'Thanh toán thành công!',
                             body: 'Vé khám bệnh của bệnh nhân ${appointment.patientName} đã sẵn sàng.',
