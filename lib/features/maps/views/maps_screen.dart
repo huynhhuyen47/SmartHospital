@@ -44,7 +44,7 @@ class _MapsScreenState extends State<MapsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Ban do Benh vien'),
+        title: const Text('Bản đồ bệnh viện'),
         backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
         actions: [

@@ -1,4 +1,5 @@
 ﻿import 'package:flutter/material.dart';
+import 'package:smarthospital/shared/theme/app_colors.dart';
 import '../../../app/routes.dart';
 
 class HomeHeader extends StatelessWidget implements PreferredSizeWidget {
@@ -20,9 +21,9 @@ class HomeHeader extends StatelessWidget implements PreferredSizeWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'BỆNH VIỆN BẠCH MAI',
+            'SMART HOSPITAL',
             style: TextStyle(
-              color: Color(0xFF008542),
+              color: AppColors.primary,
               fontWeight: FontWeight.bold,
               fontSize: 18,
               height: 1.5,
@@ -39,11 +40,11 @@ class HomeHeader extends StatelessWidget implements PreferredSizeWidget {
       ),
       actions: [
         IconButton(
-          icon: const Icon(Icons.notifications_none, color: Color(0xFF008542)),
+          icon: const Icon(Icons.notifications_none, color: AppColors.primary),
           onPressed: () => Navigator.pushNamed(context, AppRoutes.notification),
         ),
         IconButton(
-          icon: const Icon(Icons.qr_code_scanner, color: Color(0xFF008542)),
+          icon: const Icon(Icons.qr_code_scanner, color: AppColors.primary),
           onPressed: () {},
         ),
       ],

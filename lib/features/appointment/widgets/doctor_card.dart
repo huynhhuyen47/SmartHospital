@@ -1,4 +1,5 @@
 ﻿import 'package:flutter/material.dart';
+import 'package:smarthospital/shared/theme/app_colors.dart';
 import '../../../models/doctor_model.dart';
 
 class DoctorCard extends StatelessWidget {
@@ -24,10 +25,10 @@ class DoctorCard extends StatelessWidget {
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         leading: CircleAvatar(
           radius: 24,
-          backgroundColor: const Color(0xFFE8F5E9),
+          backgroundColor: AppColors.primaryLight,
           backgroundImage: doctor.avatarUrl.isNotEmpty ? NetworkImage(doctor.avatarUrl) : null,
           child: doctor.avatarUrl.isEmpty
-              ? const Icon(Icons.person, color: Color(0xFF008542), size: 28)
+              ? const Icon(Icons.person, color: AppColors.primary, size: 28)
               : null,
         ),
         title: Text(
@@ -40,7 +41,7 @@ class DoctorCard extends StatelessWidget {
             const SizedBox(height: 2),
             Text(
               doctor.department,
-              style: const TextStyle(color: Color(0xFF008542), fontWeight: FontWeight.w600, fontSize: 13),
+              style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.w600, fontSize: 13),
             ),
             const SizedBox(height: 2),
             Text(

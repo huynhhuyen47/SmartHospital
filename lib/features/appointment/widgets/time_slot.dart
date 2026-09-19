@@ -1,4 +1,5 @@
 ﻿import 'package:flutter/material.dart';
+import 'package:smarthospital/shared/theme/app_colors.dart';
 
 class TimeSlot extends StatelessWidget {
   final String time;
@@ -21,10 +22,10 @@ class TimeSlot extends StatelessWidget {
         width: 80,
         padding: const EdgeInsets.symmetric(vertical: 8),
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFF008542) : Colors.white,
+          color: isSelected ? AppColors.primary : Colors.white,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: isSelected ? const Color(0xFF008542) : Colors.grey.shade300,
+            color: isSelected ? AppColors.primary : Colors.grey.shade300,
           ),
         ),
         child: Row(

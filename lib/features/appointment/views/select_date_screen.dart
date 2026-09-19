@@ -1,4 +1,5 @@
 ﻿import 'package:flutter/material.dart';
+import 'package:smarthospital/shared/theme/app_colors.dart';
 import '../../../app/routes.dart';
 import '../controllers/appointment_controller.dart';
 import '../widgets/booking_stepper.dart';
@@ -42,7 +43,7 @@ class _SelectDateScreenState extends State<SelectDateScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFF9FBF8),
       appBar: AppBar(
-        backgroundColor: const Color(0xFF008542),
+        backgroundColor: AppColors.primary,
         elevation: 0,
         centerTitle: true,
         leading: IconButton(
@@ -76,11 +77,11 @@ class _SelectDateScreenState extends State<SelectDateScreen> {
                 children: [
                   Row(
                     children: const [
-                      Icon(Icons.calendar_month_outlined, color: Color(0xFF008542), size: 22),
+                      Icon(Icons.calendar_month_outlined, color: AppColors.primary, size: 22),
                       SizedBox(width: 6),
                       Text(
                         'Chọn ngày và giờ khám',
-                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF008542)),
+                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.primary),
                       ),
                     ],
                   ),
@@ -92,7 +93,7 @@ class _SelectDateScreenState extends State<SelectDateScreen> {
 
                   const Text(
                     'Chọn ngày khám:',
-                    style: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF008542), fontSize: 14),
+                    style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.primary, fontSize: 14),
                   ),
                   const SizedBox(height: 10),
 
@@ -112,10 +113,10 @@ class _SelectDateScreenState extends State<SelectDateScreen> {
                             margin: const EdgeInsets.symmetric(horizontal: 4),
                             padding: const EdgeInsets.symmetric(vertical: 12),
                             decoration: BoxDecoration(
-                              color: isSelected ? const Color(0xFF008542) : Colors.white,
+                              color: isSelected ? AppColors.primary : Colors.white,
                               borderRadius: BorderRadius.circular(12),
                               border: Border.all(
-                                color: isSelected ? const Color(0xFF008542) : Colors.grey.shade300,
+                                color: isSelected ? AppColors.primary : Colors.grey.shade300,
                               ),
                             ),
                             child: Column(
@@ -169,20 +170,20 @@ class _SelectDateScreenState extends State<SelectDateScreen> {
                   if (controller.selectedDate != null) ...[
                     const Text(
                       'Giờ khám:',
-                      style: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF008542), fontSize: 14),
+                      style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.primary, fontSize: 14),
                     ),
                     const SizedBox(height: 10),
                     if (controller.selectedTime != null) ...[
                       Container(
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFE8F5E9),
+                          color: AppColors.primaryLight,
                           borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: const Color(0xFF008542)),
+                          border: Border.all(color: AppColors.primary),
                         ),
                         child: Row(
                           children: [
-                            const Icon(Icons.access_time_filled, color: Color(0xFF008542), size: 24),
+                            const Icon(Icons.access_time_filled, color: AppColors.primary, size: 24),
                             const SizedBox(width: 12),
                             Expanded(
                               child: Column(
@@ -190,7 +191,7 @@ class _SelectDateScreenState extends State<SelectDateScreen> {
                                 children: [
                                   Text(
                                     controller.displayTime,
-                                    style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF008542)),
+                                    style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.primary),
                                   ),
                                   Text(
                                     'Ngày: ${controller.displayDate}',
@@ -199,7 +200,7 @@ class _SelectDateScreenState extends State<SelectDateScreen> {
                                 ],
                               ),
                             ),
-                            const Icon(Icons.check_circle, color: Color(0xFF008542), size: 24),
+                            const Icon(Icons.check_circle, color: AppColors.primary, size: 24),
                           ],
                         ),
                       ),
@@ -216,7 +217,7 @@ class _SelectDateScreenState extends State<SelectDateScreen> {
                         width: double.infinity,
                         height: 48,
                         child: ElevatedButton.icon(
-                          style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF008542)),
+                          style: ElevatedButton.styleFrom(backgroundColor: AppColors.primary),
                           onPressed: _openSelectTimeBottomSheet,
                           icon: const Icon(Icons.access_time, color: Colors.white),
                           label: const Text('Chọn giờ khám', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
@@ -238,12 +239,12 @@ class _SelectDateScreenState extends State<SelectDateScreen> {
                 Expanded(
                   child: OutlinedButton(
                     style: OutlinedButton.styleFrom(
-                      side: const BorderSide(color: Color(0xFF008542)),
+                      side: const BorderSide(color: AppColors.primary),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
                       padding: const EdgeInsets.symmetric(vertical: 14),
                     ),
                     onPressed: () => Navigator.pop(context),
-                    child: const Text('Quay lại', style: TextStyle(color: Color(0xFF008542), fontWeight: FontWeight.bold)),
+                    child: const Text('Quay lại', style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold)),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -251,7 +252,7 @@ class _SelectDateScreenState extends State<SelectDateScreen> {
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       backgroundColor: (controller.selectedDate != null && controller.selectedTime != null)
-                          ? const Color(0xFF008542)
+                          ? AppColors.primary
                           : Colors.grey.shade300,
                       elevation: 0,
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),

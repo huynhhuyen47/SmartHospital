@@ -1,4 +1,5 @@
 ﻿import 'package:flutter/material.dart';
+import 'package:smarthospital/shared/theme/app_colors.dart';
 
 class NewsCard extends StatelessWidget {
   final String title;
@@ -50,8 +51,8 @@ class NewsCard extends StatelessWidget {
                     return Container(
                       width: 90,
                       height: 90,
-                      color: const Color(0xFFE8F5E9),
-                      child: const Icon(Icons.article_outlined, color: Color(0xFF008542)),
+                      color: AppColors.primaryLight,
+                      child: const Icon(Icons.article_outlined, color: AppColors.primary),
                     );
                   },
                 ),
@@ -84,7 +85,7 @@ class NewsCard extends StatelessWidget {
                     const SizedBox(height: 6),
                     Row(
                       children: [
-                        const Icon(Icons.calendar_today_outlined, size: 12, color: Color(0xFF008542)),
+                        const Icon(Icons.calendar_today_outlined, size: 12, color: AppColors.primary),
                         const SizedBox(width: 4),
                         Text(
                           time,

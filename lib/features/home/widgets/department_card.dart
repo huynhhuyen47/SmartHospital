@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:smarthospital/shared/theme/app_colors.dart';
 
 class DepartmentCard extends StatelessWidget {
   final String title;
@@ -27,12 +28,12 @@ class DepartmentCard extends StatelessWidget {
         leading: Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: const Color(0xFFE8F5E9),
+            color: AppColors.primaryLight,
             borderRadius: BorderRadius.circular(8),
           ),
           child: const Icon(
             Icons.local_hospital_outlined,
-            color: Color(0xFF008542),
+            color: AppColors.primary,
           ),
         ),
 

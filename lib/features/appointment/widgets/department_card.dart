@@ -1,4 +1,5 @@
 ﻿import 'package:flutter/material.dart';
+import 'package:smarthospital/shared/theme/app_colors.dart';
 
 class DepartmentCard extends StatelessWidget {
   final String title;
@@ -33,7 +34,7 @@ class DepartmentCard extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, color: const Color(0xFF008542), size: 32),
+            Icon(icon, color: AppColors.primary, size: 32),
             const SizedBox(height: 8),
             Text(
               title,
