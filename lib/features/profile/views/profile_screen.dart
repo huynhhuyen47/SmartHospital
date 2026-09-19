@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../models/user_model.dart';
+import '../../../shared/theme/app_colors.dart';
 import '../controllers/profile_controller.dart';
 import '../widgets/profile_item.dart';
 import '../../auth/views/login_screen.dart'; // import login screen for logout
@@ -50,15 +51,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
         elevation: 0,
         title: Row(
           children: [
-            const Icon(Icons.local_hospital, color: Color(0xFF1B8057), size: 30),
+            const Icon(Icons.local_hospital, color: AppColors.primaryDark, size: 30),
             const SizedBox(width: 8),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: const [
                 Text(
-                  'BỆNH VIỆN BẠCH MAI',
+                  'SMART HOSPITAL',
                   style: TextStyle(
-                    color: Color(0xFF1B8057),
+                    color: AppColors.primaryDark,
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
                   ),
@@ -76,18 +77,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.notifications_none, color: Color(0xFF1B8057)),
+            icon: const Icon(Icons.notifications_none, color: AppColors.primaryDark),
             onPressed: () {},
           ),
           IconButton(
-            icon: const Icon(Icons.qr_code_scanner, color: Color(0xFF1B8057)),
+            icon: const Icon(Icons.qr_code_scanner, color: AppColors.primaryDark),
             onPressed: () {},
           ),
         ],
       ),
       body: SafeArea(
         child: _isLoading
-            ? const Center(child: CircularProgressIndicator(color: Color(0xFF1B8057)))
+            ? const Center(child: CircularProgressIndicator(color: AppColors.primaryDark))
             : _user == null
                 ? Center(
                     child: Column(
@@ -119,13 +120,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               onPressed: () {
                                 // Xử lý chỉnh sửa
                               },
-                              icon: const Icon(Icons.edit, size: 16, color: Color(0xFF1B8057)),
+                              icon: const Icon(Icons.edit, size: 16, color: AppColors.primaryDark),
                               label: const Text(
                                 'Chỉnh sửa',
-                                style: TextStyle(color: Color(0xFF1B8057)),
+                                style: TextStyle(color: AppColors.primaryDark),
                               ),
                               style: TextButton.styleFrom(
-                                backgroundColor: const Color(0xFF1B8057).withOpacity(0.1),
+                                backgroundColor: AppColors.primaryDark.withOpacity(0.1),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(20),
                                 ),
@@ -159,12 +160,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               ProfileItem(
                                 icon: Icons.cake_outlined,
                                 title: 'Ngày sinh',
-                                value: _user!.dob ?? 'Chưa cập nhật',
+                                value: _user!.dateOfBirth ?? 'Chưa cập nhật',
                               ),
                               ProfileItem(
                                 icon: Icons.phone_outlined,
                                 title: 'Số điện thoại',
-                                value: _user!.phoneNumber ?? 'Chưa cập nhật',
+                                value: _user!.phone ?? 'Chưa cập nhật',
                               ),
                               ProfileItem(
                                 icon: Icons.email_outlined,
@@ -174,7 +175,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               ProfileItem(
                                 icon: Icons.person,
                                 title: 'Tên đăng nhập',
-                                value: _user!.username ?? 'Chưa cập nhật',
+                                value: _user!.fullName ?? 'Chưa cập nhật',
                               ),
                               ProfileItem(
                                 icon: Icons.transgender,
@@ -184,12 +185,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               ProfileItem(
                                 icon: Icons.badge_outlined,
                                 title: 'Số CCCD/Hộ chiếu',
-                                value: _user!.idNumber ?? 'Chưa cập nhật',
+                                value: _user!.cccd ?? 'Chưa cập nhật',
                               ),
                               ProfileItem(
                                 icon: Icons.verified_user_outlined,
                                 title: 'Mã số BHXH',
-                                value: _user!.healthInsuranceNumber ?? 'Chưa cập nhật',
+                                value: _user!.bhxh ?? 'Chưa cập nhật',
                                 showDivider: false, // Item cuối không có gạch dưới
                               ),
                               const SizedBox(height: 16),

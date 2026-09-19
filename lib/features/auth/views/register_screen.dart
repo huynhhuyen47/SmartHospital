@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/theme/app_colors.dart';
 import '../controllers/auth_controller.dart';
 import '../widgets/auth_text_field.dart';
 
@@ -11,33 +12,36 @@ class RegisterScreen extends StatefulWidget {
 
 class _RegisterScreenState extends State<RegisterScreen> {
   final _formKey = GlobalKey<FormState>();
+  final _passwordController = TextEditingController();
   final _fullNameController = TextEditingController();
   final _dobController = TextEditingController();
   final _cccdController = TextEditingController();
   final _phoneController = TextEditingController();
   final AuthController _authController = AuthController();
-  
+
   bool _isLoading = false;
+  bool _obscurePassword = true;
 
   void _handleRegister() async {
     if (_formKey.currentState!.validate()) {
       setState(() => _isLoading = true);
-      
+
       // Default password for simplicity in this demo based on UI
       // In a real app, there should be a password field in registration
-      String defaultPassword = 'Password123@'; 
-      
+      // String defaultPassword = 'Password123@';
+
       bool success = await _authController.register(
         fullName: _fullNameController.text.trim(),
         dob: _dobController.text.trim(),
         cccd: _cccdController.text.trim(),
         phone: _phoneController.text.trim(),
-        password: defaultPassword,
+        // password: defaultPassword,
+        password: _passwordController.text,
         context: context,
       );
-      
+
       setState(() => _isLoading = false);
-      
+
       if (success) {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
@@ -54,6 +58,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     _dobController.dispose();
     _cccdController.dispose();
     _phoneController.dispose();
+    _passwordController.dispose();
     super.dispose();
   }
 
@@ -68,20 +73,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               const Text(
-                'BỆNH VIỆN BẠCH MAI',
+                'SMART HOSPITAL',
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF1B8057),
+                  color: AppColors.primaryDark,
                 ),
                 textAlign: TextAlign.center,
               ),
               const Text(
-                'BACH MAI HOSPITAL',
-                style: TextStyle(
-                  fontSize: 12,
-                  color: Colors.grey,
-                ),
+                'Smart hospital',
+                style: TextStyle(fontSize: 12, color: Colors.grey),
               ),
               const SizedBox(height: 24),
               const Text(
@@ -93,7 +95,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 ),
               ),
               const SizedBox(height: 24),
-              
+
               // Form box
               Container(
                 padding: const EdgeInsets.all(24.0),
@@ -117,7 +119,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         hintText: 'Họ và tên',
                         prefixIcon: Icons.person_outline,
                         validator: (value) {
-                          if (value == null || value.isEmpty) return 'Vui lòng nhập họ tên';
+                          if (value == null || value.isEmpty)
+                            return 'Vui lòng nhập họ tên';
                           return null;
                         },
                       ),
@@ -128,7 +131,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         prefixIcon: Icons.cake_outlined,
                         keyboardType: TextInputType.datetime,
                         validator: (value) {
-                          if (value == null || value.isEmpty) return 'Vui lòng nhập ngày sinh';
+                          if (value == null || value.isEmpty)
+                            return 'Vui lòng nhập ngày sinh';
                           return null;
                         },
                       ),
@@ -136,7 +140,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         alignment: Alignment.centerRight,
                         child: Padding(
                           padding: EdgeInsets.only(top: 4.0, right: 8.0),
-                          child: Text('0/10', style: TextStyle(fontSize: 10, color: Colors.grey)),
+                          child: Text(
+                            '0/10',
+                            style: TextStyle(fontSize: 10, color: Colors.grey),
+                          ),
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -146,7 +153,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         prefixIcon: Icons.badge_outlined,
                         keyboardType: TextInputType.number,
                         validator: (value) {
-                          if (value == null || value.isEmpty) return 'Vui lòng nhập CCCD';
+                          if (value == null || value.isEmpty)
+                            return 'Vui lòng nhập CCCD';
                           return null;
                         },
                       ),
@@ -154,7 +162,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         alignment: Alignment.centerRight,
                         child: Padding(
                           padding: EdgeInsets.only(top: 4.0, right: 8.0),
-                          child: Text('0/20', style: TextStyle(fontSize: 10, color: Colors.grey)),
+                          child: Text(
+                            '0/20',
+                            style: TextStyle(fontSize: 10, color: Colors.grey),
+                          ),
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -164,7 +175,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         prefixIcon: Icons.phone_outlined,
                         keyboardType: TextInputType.phone,
                         validator: (value) {
-                          if (value == null || value.isEmpty) return 'Vui lòng nhập số điện thoại';
+                          if (value == null || value.isEmpty)
+                            return 'Vui lòng nhập số điện thoại';
                           return null;
                         },
                       ),
@@ -172,46 +184,90 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         alignment: Alignment.centerRight,
                         child: Padding(
                           padding: EdgeInsets.only(top: 4.0, right: 8.0),
-                          child: Text('0/10', style: TextStyle(fontSize: 10, color: Colors.grey)),
+                          child: Text(
+                            '0/10',
+                            style: TextStyle(fontSize: 10, color: Colors.grey),
+                          ),
                         ),
                       ),
                       const SizedBox(height: 16),
-                      
+
+                      // --- THÊM Ô NHẬP MẬT KHẨU TẠI ĐÂY ---
+                      AuthTextField(
+                        controller: _passwordController,
+                        hintText: 'Mật khẩu (ít nhất 8 ký tự)',
+                        prefixIcon: Icons.lock_outline,
+                        obscureText: _obscurePassword,
+                        suffixIcon: IconButton(
+                          icon: Icon(
+                            _obscurePassword
+                                ? Icons.visibility_off
+                                : Icons.visibility,
+                            color: Colors.grey,
+                          ),
+                          onPressed: () {
+                            setState(() {
+                              _obscurePassword = !_obscurePassword;
+                            });
+                          },
+                        ),
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Vui lòng nhập mật khẩu';
+                          }
+                          if (value.length < 8) {
+                            return 'Mật khẩu phải từ 8 ký tự trở lên';
+                          }
+                          return null;
+                        },
+                      ),
+                      const SizedBox(height: 16),
                       // Nút quét QR
                       Container(
                         width: double.infinity,
                         height: 50,
                         decoration: BoxDecoration(
-                          border: Border.all(color: const Color(0xFF1B8057)),
+                          border: Border.all(color: AppColors.primaryDark),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: TextButton.icon(
                           onPressed: () {},
-                          icon: const Icon(Icons.qr_code_scanner, color: Color(0xFF1B8057)),
+                          icon: const Icon(
+                            Icons.qr_code_scanner,
+                            color: AppColors.primaryDark,
+                          ),
                           label: const Text(
                             'Quét QR CCCD/phiếu khám',
-                            style: TextStyle(color: Color(0xFF1B8057), fontWeight: FontWeight.bold),
+                            style: TextStyle(
+                              color: AppColors.primaryDark,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                         ),
                       ),
                       const SizedBox(height: 16),
-                      
+
                       SizedBox(
                         width: double.infinity,
                         height: 50,
                         child: ElevatedButton(
                           onPressed: _isLoading ? null : _handleRegister,
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF1B8057),
+                            backgroundColor: AppColors.primaryDark,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
                             ),
                           ),
                           child: _isLoading
-                              ? const CircularProgressIndicator(color: Colors.white)
+                              ? const CircularProgressIndicator(
+                                  color: Colors.white,
+                                )
                               : const Text(
                                   'Tiếp tục',
-                                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
                         ),
                       ),
@@ -219,7 +275,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   ),
                 ),
               ),
-              
+
               const SizedBox(height: 24),
               TextButton(
                 onPressed: () {
@@ -227,7 +283,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 },
                 child: const Text(
                   'Bạn đã có tài khoản? Đăng nhập ngay',
-                  style: TextStyle(color: Color(0xFF1B8057), fontWeight: FontWeight.bold),
+                  style: TextStyle(
+                    color: AppColors.primaryDark,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
             ],

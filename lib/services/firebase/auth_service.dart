@@ -1,4 +1,4 @@
-import 'package:firebase_auth/firebase_auth.dart';
+﻿import 'package:firebase_auth/firebase_auth.dart';
 
 class AuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
@@ -44,6 +44,8 @@ class AuthService {
   // Handle errors
   Exception _handleAuthException(FirebaseAuthException e) {
     switch (e.code) {
+      case 'invalid-credential': //
+        return Exception('Thông tin đăng nhập không chính xác.');
       case 'user-not-found':
         return Exception('Không tìm thấy người dùng.');
       case 'wrong-password':

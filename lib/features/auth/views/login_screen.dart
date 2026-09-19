@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/theme/app_colors.dart';
 import '../controllers/auth_controller.dart';
 import '../widgets/auth_text_field.dart';
 import 'register_screen.dart';
@@ -64,22 +65,22 @@ class _LoginScreenState extends State<LoginScreen> {
                 height: 80,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  border: Border.all(color: const Color(0xFF1B8057), width: 2),
+                  border: Border.all(color: AppColors.primaryDark, width: 2),
                 ),
-                child: const Icon(Icons.local_hospital, size: 50, color: Color(0xFF1B8057)),
+                child: const Icon(Icons.local_hospital, size: 50, color: AppColors.primaryDark),
               ),
               const SizedBox(height: 16),
               const Text(
-                'BỆNH VIỆN BẠCH MAI',
+                'SMART HOSPITAL',
                 style: TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF1B8057),
+                  color: AppColors.primaryDark,
                 ),
                 textAlign: TextAlign.center,
               ),
               const Text(
-                'Bach Mai Care',
+                '------------',
                 style: TextStyle(
                   fontSize: 14,
                   color: Colors.grey,
@@ -87,7 +88,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               const SizedBox(height: 16),
               const Text(
-                'Chào mừng bạn đến với Bạch Mai Care',
+                'Chào mừng bạn đến với Smart hospital!',
                 style: TextStyle(
                   fontSize: 16,
                   color: Colors.black87,
@@ -156,7 +157,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         child: ElevatedButton(
                           onPressed: _isLoading ? null : _handleLogin,
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF1B8057),
+                            backgroundColor: AppColors.primaryDark,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
                             ),
@@ -202,7 +203,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 children: [
                   TextButton(
                     onPressed: () {},
-                    child: const Text('Quên mật khẩu?', style: TextStyle(color: Color(0xFF1B8057))),
+                    child: const Text('Quên mật khẩu?', style: TextStyle(color: AppColors.primaryDark)),
                   ),
                   TextButton(
                     onPressed: () {
@@ -210,7 +211,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         MaterialPageRoute(builder: (_) => const RegisterScreen()),
                       );
                     },
-                    child: const Text('Đăng ký tài khoản mới', style: TextStyle(color: Color(0xFF1B8057))),
+                    child: const Text('Đăng ký tài khoản mới', style: TextStyle(color: AppColors.primaryDark)),
                   ),
                 ],
               )

@@ -39,11 +39,15 @@ class AuthController {
         UserModel newUser = UserModel(
           uid: credential.user!.uid,
           fullName: fullName,
-          dob: dob,
-          idNumber: cccd,
-          phoneNumber: phone,
+          phone: phone,
           email: email,
-          username: cccd, 
+          cccd: cccd,
+          bhxh: '',
+          bloodType: '',
+          dateOfBirth: dob,
+            gender: '',
+            address: '',
+            emergencyContact:'',
         );
         
         await _firestoreService.saveUserRecord(newUser);

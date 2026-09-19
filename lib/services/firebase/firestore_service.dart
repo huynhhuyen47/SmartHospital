@@ -1,4 +1,4 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
+﻿import 'package:cloud_firestore/cloud_firestore.dart';
 import '../../models/user_model.dart';
 
 class FirestoreService {
@@ -22,7 +22,7 @@ class FirestoreService {
     try {
       DocumentSnapshot doc = await _firestore.collection(_collection).doc(uid).get();
       if (doc.exists) {
-        return UserModel.fromMap(doc.data() as Map<String, dynamic>, doc.id);
+        return UserModel.fromJson(doc.data() as Map<String, dynamic>);
       }
       return null;
     } catch (e) {
