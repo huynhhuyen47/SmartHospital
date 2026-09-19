@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import '../features/ai_doctor/views/ai_doctor_screen.dart';
 import '../features/appointment/views/appointment_confirmation_screen.dart';
 import '../features/appointment/views/appointment_screen.dart';
@@ -12,7 +12,7 @@ import '../features/auth/views/register_screen.dart';
 import '../features/home/views/home_screen.dart';
 import '../features/maps/views/maps_screen.dart';
 import '../features/notification/views/notification_screen.dart';
-import '../features/payment/views/appointment_ticket_screen.dart';
+import '../features/appointment/views/appointment_ticket_screen.dart';
 import '../features/payment/views/my_appointments_screen.dart';
 import '../features/payment/views/payment_screen.dart';
 import '../features/payment/views/payment_success_screen.dart';
