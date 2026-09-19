@@ -1,4 +1,5 @@
 ﻿import 'package:flutter/material.dart';
+import 'package:smarthospital/shared/theme/app_colors.dart';
 import '../../../data/mock/doctor_mock_data.dart';
 import '../../../models/doctor_model.dart';
 import '../controllers/appointment_controller.dart';
@@ -58,7 +59,7 @@ class _SelectDoctorScreenState extends State<SelectDoctorScreen> {
             children: [
               Row(
                 children: const [
-                  Icon(Icons.person_search, color: Color(0xFF008542)),
+                  Icon(Icons.person_search, color: AppColors.primary),
                   SizedBox(width: 8),
                   Text(
                     'Chọn bác sĩ',
@@ -81,15 +82,15 @@ class _SelectDoctorScreenState extends State<SelectDoctorScreen> {
             decoration: InputDecoration(
               hintText: 'Tìm kiếm bác sĩ... (VD: "nghia...")',
               hintStyle: const TextStyle(color: Colors.grey, fontSize: 14),
-              prefixIcon: const Icon(Icons.search, color: Color(0xFF008542)),
+              prefixIcon: const Icon(Icons.search, color: AppColors.primary),
               contentPadding: const EdgeInsets.symmetric(vertical: 10, horizontal: 16),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(24),
-                borderSide: const BorderSide(color: Color(0xFF008542)),
+                borderSide: const BorderSide(color: AppColors.primary),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(24),
-                borderSide: const BorderSide(color: Color(0xFF008542), width: 1.5),
+                borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
               ),
             ),
           ),

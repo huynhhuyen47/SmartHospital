@@ -1,4 +1,5 @@
 ﻿import 'package:flutter/material.dart';
+import 'package:smarthospital/shared/theme/app_colors.dart';
 import '../../../app/routes.dart';
 import '../controllers/appointment_controller.dart';
 import '../widgets/booking_stepper.dart';
@@ -48,7 +49,7 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
                 children: [
                   Row(
                     children: const [
-                      Icon(Icons.location_on, color: Color(0xFF008542)),
+                      Icon(Icons.location_on, color: AppColors.primary),
                       SizedBox(width: 8),
                       Text(
                         'Chọn cơ sở khám',
@@ -96,12 +97,12 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
       leading: Container(
         padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFFE8F5E9) : Colors.grey.shade100,
+          color: isSelected ? AppColors.primaryLight : Colors.grey.shade100,
           borderRadius: BorderRadius.circular(8),
         ),
         child: Icon(
           Icons.location_on,
-          color: isSelected ? const Color(0xFF008542) : Colors.grey.shade600,
+          color: isSelected ? AppColors.primary : Colors.grey.shade600,
         ),
       ),
       title: Text(
@@ -109,7 +110,7 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
         style: TextStyle(
           fontWeight: FontWeight.bold,
           fontSize: 14,
-          color: isSelected ? const Color(0xFF008542) : Colors.black87,
+          color: isSelected ? AppColors.primary : Colors.black87,
         ),
       ),
       subtitle: Text(
@@ -118,7 +119,7 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
       ),
       trailing: Icon(
         isSelected ? Icons.check_circle : Icons.chevron_right,
-        color: isSelected ? const Color(0xFF008542) : Colors.grey,
+        color: isSelected ? AppColors.primary : Colors.grey,
       ),
       onTap: () {
         final controller = AppointmentController();
@@ -191,7 +192,7 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFF9FBF8),
       appBar: AppBar(
-        backgroundColor: const Color(0xFF008542),
+        backgroundColor: AppColors.primary,
         centerTitle: true,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.white),
@@ -223,7 +224,7 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF008542),
+                      color: AppColors.primary,
                     ),
                   ),
                   const SizedBox(height: 4),
@@ -249,7 +250,7 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
                           Icon(
                             Icons.location_on,
                             color: hasHospital
-                                ? const Color(0xFF008542)
+                                ? AppColors.primary
                                 : Colors.grey,
                           ),
                           const SizedBox(width: 12),
@@ -273,13 +274,13 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
                                 vertical: 4,
                               ),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFE8F5E9),
+                                color: AppColors.primaryLight,
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: const Text(
                                 'Đổi',
                                 style: TextStyle(
-                                  color: Color(0xFF008542),
+                                  color: AppColors.primary,
                                   fontSize: 12,
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -336,7 +337,7 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
                 Expanded(
                   child: OutlinedButton(
                     style: OutlinedButton.styleFrom(
-                      side: const BorderSide(color: Color(0xFF008542)),
+                      side: const BorderSide(color: AppColors.primary),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(24),
                       ),
@@ -346,7 +347,7 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
                     child: const Text(
                       'Quay lại',
                       style: TextStyle(
-                        color: Color(0xFF008542),
+                        color: AppColors.primary,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -366,7 +367,7 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
                       return ElevatedButton(
                         style: ElevatedButton.styleFrom(
                           backgroundColor: canProceedLocal
-                              ? const Color(0xFF008542)
+                              ? AppColors.primary
                               : Colors.grey.shade300,
                           elevation: 0,
                           shape: RoundedRectangleBorder(
@@ -430,7 +431,7 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
           color: Colors.white,
           border: Border.all(
             color: isSelected
-                ? const Color(0xFF008542)
+                ? AppColors.primary
                 : Colors.grey.shade200,
             width: isSelected ? 1.5 : 1,
           ),
@@ -447,7 +448,7 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
                     shape: BoxShape.circle,
                     border: Border.all(
                       color: isSelected
-                          ? const Color(0xFF008542)
+                          ? AppColors.primary
                           : Colors.grey,
                       width: isSelected ? 6 : 2,
                     ),
@@ -457,10 +458,10 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
                 Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFE8F5E9),
+                    color: AppColors.primaryLight,
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  child: Icon(icon, color: const Color(0xFF008542), size: 20),
+                  child: Icon(icon, color: AppColors.primary, size: 20),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -494,7 +495,7 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
                   Text(
                     selectedDetail,
                     style: const TextStyle(
-                      color: Color(0xFF008542),
+                      color: AppColors.primary,
                       fontWeight: FontWeight.bold,
                       fontSize: 13,
                     ),
@@ -505,13 +506,13 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
                       vertical: 4,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFE8F5E9),
+                      color: AppColors.primaryLight,
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: const Text(
                       'Đổi',
                       style: TextStyle(
-                        color: Color(0xFF008542),
+                        color: AppColors.primary,
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
                       ),

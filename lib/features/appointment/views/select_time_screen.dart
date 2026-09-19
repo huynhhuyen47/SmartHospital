@@ -1,4 +1,5 @@
 ﻿import 'package:flutter/material.dart';
+import 'package:smarthospital/shared/theme/app_colors.dart';
 import '../controllers/appointment_controller.dart';
 import '../widgets/time_slot.dart';
 
@@ -38,7 +39,7 @@ class _SelectTimeScreenState extends State<SelectTimeScreen> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             decoration: const BoxDecoration(
-              color: Color(0xFF008542),
+              color: AppColors.primary,
               borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
             ),
             child: Row(

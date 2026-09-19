@@ -1,4 +1,5 @@
 ﻿import 'package:flutter/material.dart';
+import 'package:smarthospital/shared/theme/app_colors.dart';
 import '../controllers/appointment_controller.dart';
 
 class AppointmentSummary extends StatelessWidget {
@@ -50,21 +51,21 @@ class AppointmentSummary extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFFE8F5E9).withOpacity(0.4),
+        color: AppColors.primaryLight.withOpacity(0.4),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFF008542).withOpacity(0.2)),
+        border: Border.all(color: AppColors.primary.withOpacity(0.2)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: const [
-              Icon(Icons.assignment, color: Color(0xFF008542), size: 20),
+              Icon(Icons.assignment, color: AppColors.primary, size: 20),
               SizedBox(width: 8),
               Text(
                 'THÔNG TIN ĐẶT LỊCH',
                 style: TextStyle(
-                  color: Color(0xFF008542),
+                  color: AppColors.primary,
                   fontWeight: FontWeight.bold,
                   fontSize: 15,
                 ),
@@ -91,7 +92,7 @@ class AppointmentSummary extends StatelessWidget {
             children: [
               Row(
                 children: const [
-                  Icon(Icons.credit_card, color: Color(0xFF008542), size: 18),
+                  Icon(Icons.credit_card, color: AppColors.primary, size: 18),
                   SizedBox(width: 6),
                   Text(
                     'Phí khám dự kiến:',
@@ -102,7 +103,7 @@ class AppointmentSummary extends StatelessWidget {
               Text(
                 displayFee,
                 style: const TextStyle(
-                  color: Color(0xFF008542),
+                  color: AppColors.primary,
                   fontWeight: FontWeight.bold,
                   fontSize: 15,
                 ),

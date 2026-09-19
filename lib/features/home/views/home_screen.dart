@@ -1,4 +1,5 @@
 ﻿import 'package:flutter/material.dart';
+import 'package:smarthospital/shared/theme/app_colors.dart';
 import '../../../app/routes.dart';
 import '../../appointment/widgets/department_card.dart';
 import '../controllers/home_controller.dart';
@@ -108,7 +109,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
                 IconButton(
-                  icon: const Icon(Icons.refresh, color: Color(0xFF008542)),
+                  icon: const Icon(Icons.refresh, color: AppColors.primary),
                   onPressed: () {},
                 ),
               ],

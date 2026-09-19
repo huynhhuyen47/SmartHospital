@@ -1,4 +1,5 @@
 ﻿import 'package:flutter/material.dart';
+import 'package:smarthospital/shared/theme/app_colors.dart';
 import '../../../app/routes.dart';
 import '../controllers/appointment_controller.dart';
 import '../widgets/booking_stepper.dart';
@@ -18,7 +19,7 @@ class _SelectPatientScreenState extends State<SelectPatientScreen> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF008542),
+        backgroundColor: AppColors.primary,
         elevation: 0,
         centerTitle: true,
         leading: IconButton(
@@ -49,7 +50,7 @@ class _SelectPatientScreenState extends State<SelectPatientScreen> {
                 children: [
                   const Text(
                     '👥 Chọn người cần khám',
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF008542)),
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.primary),
                   ),
                   const SizedBox(height: 4),
                   const Text(
@@ -63,7 +64,7 @@ class _SelectPatientScreenState extends State<SelectPatientScreen> {
                     child: Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        border: Border.all(color: const Color(0xFF008542), width: 1.5),
+                        border: Border.all(color: AppColors.primary, width: 1.5),
                         borderRadius: BorderRadius.circular(16),
                         color: Colors.white,
                       ),
@@ -75,7 +76,7 @@ class _SelectPatientScreenState extends State<SelectPatientScreen> {
                               Container(
                                 padding: const EdgeInsets.all(2),
                                 decoration: const BoxDecoration(
-                                  color: Color(0xFF008542),
+                                  color: AppColors.primary,
                                   shape: BoxShape.circle,
                                 ),
                                 child: const Icon(Icons.check, color: Colors.white, size: 14),
@@ -83,8 +84,8 @@ class _SelectPatientScreenState extends State<SelectPatientScreen> {
                               const SizedBox(width: 8),
                               const CircleAvatar(
                                 radius: 20,
-                                backgroundColor: Color(0xFFE8F5E9),
-                                child: Text('NA', style: TextStyle(color: Color(0xFF008542), fontWeight: FontWeight.bold)),
+                                backgroundColor: AppColors.primaryLight,
+                                child: Text('NA', style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold)),
                               ),
                             ],
                           ),
@@ -104,12 +105,12 @@ class _SelectPatientScreenState extends State<SelectPatientScreen> {
                                     Container(
                                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                                       decoration: BoxDecoration(
-                                        color: const Color(0xFFE8F5E9),
+                                        color: AppColors.primaryLight,
                                         borderRadius: BorderRadius.circular(12),
                                       ),
                                       child: const Text(
                                         'Chủ tài khoản',
-                                        style: TextStyle(color: Color(0xFF008542), fontSize: 11),
+                                        style: TextStyle(color: AppColors.primary, fontSize: 11),
                                       ),
                                     ),
                                   ],
@@ -141,13 +142,13 @@ class _SelectPatientScreenState extends State<SelectPatientScreen> {
 
                   OutlinedButton.icon(
                     style: OutlinedButton.styleFrom(
-                      side: const BorderSide(color: Color(0xFF008542)),
+                      side: const BorderSide(color: AppColors.primary),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                     ),
                     onPressed: () {},
-                    icon: const Icon(Icons.person_add_alt_1_outlined, color: Color(0xFF008542), size: 18),
-                    label: const Text('Thêm thành viên mới', style: TextStyle(color: Color(0xFF008542))),
+                    icon: const Icon(Icons.person_add_alt_1_outlined, color: AppColors.primary, size: 18),
+                    label: const Text('Thêm thành viên mới', style: TextStyle(color: AppColors.primary)),
                   ),
                 ],
               ),
@@ -163,19 +164,19 @@ class _SelectPatientScreenState extends State<SelectPatientScreen> {
                 Expanded(
                   child: OutlinedButton(
                     style: OutlinedButton.styleFrom(
-                      side: const BorderSide(color: Color(0xFFE0E0E0)),
+                      side: BorderSide(color: Colors.grey.shade300),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
                       padding: const EdgeInsets.symmetric(vertical: 14),
                     ),
                     onPressed: () => Navigator.pop(context),
-                    child: const Text('Thoát', style: TextStyle(color: Color(0xFF008542), fontWeight: FontWeight.bold)),
+                    child: const Text('Thoát', style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold)),
                   ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF008542),
+                      backgroundColor: AppColors.primary,
                       elevation: 0,
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
                       padding: const EdgeInsets.symmetric(vertical: 14),

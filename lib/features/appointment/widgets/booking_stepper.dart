@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:smarthospital/shared/theme/app_colors.dart';
 
 class BookingStepper extends StatelessWidget {
   final int currentStep; // 1, 2, 3, hoặc 4
@@ -45,14 +46,14 @@ class BookingStepper extends StatelessWidget {
     if (isCompleted) {
       return Container(
         width: 28, height: 28,
-        decoration: const BoxDecoration(color: Color(0xFF008542), shape: BoxShape.circle),
+        decoration: const BoxDecoration(color: AppColors.primary, shape: BoxShape.circle),
         child: const Icon(Icons.check, color: Colors.white, size: 16),
       );
     }
     return Container(
       width: 28, height: 28,
       decoration: BoxDecoration(
-        color: isActive ? const Color(0xFF008542) : const Color(0xFFE0E0E0),
+        color: isActive ? AppColors.primary : Colors.grey.shade300,
         shape: BoxShape.circle,
       ),
       child: Center(
@@ -69,7 +70,7 @@ class BookingStepper extends StatelessWidget {
     return Expanded(
       child: Container(
         height: 2,
-        color: isCompleted ? const Color(0xFF008542) : const Color(0xFFE0E0E0),
+        color: isCompleted ? AppColors.primary : Colors.grey.shade300,
       ),
     );
   }

@@ -1,4 +1,5 @@
 ﻿import 'package:flutter/material.dart';
+import 'package:smarthospital/shared/theme/app_colors.dart';
 import '../../../data/mock/department_mock_data.dart';
 
 class SelectDepartmentScreen extends StatefulWidget {
@@ -56,7 +57,7 @@ class _SelectDepartmentScreenState extends State<SelectDepartmentScreen> {
             children: [
               Row(
                 children: const [
-                  Icon(Icons.medical_services, color: Color(0xFF008542)),
+                  Icon(Icons.medical_services, color: AppColors.primary),
                   SizedBox(width: 8),
                   Text(
                     'Chọn chuyên khoa',
@@ -79,15 +80,15 @@ class _SelectDepartmentScreenState extends State<SelectDepartmentScreen> {
             decoration: InputDecoration(
               hintText: 'Tìm kiếm chuyên khoa... (VD: "da lie...',
               hintStyle: const TextStyle(color: Colors.grey, fontSize: 14),
-              prefixIcon: const Icon(Icons.search, color: Color(0xFF008542)),
+              prefixIcon: const Icon(Icons.search, color: AppColors.primary),
               contentPadding: const EdgeInsets.symmetric(vertical: 10, horizontal: 16),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(24),
-                borderSide: const BorderSide(color: Color(0xFF008542)),
+                borderSide: const BorderSide(color: AppColors.primary),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(24),
-                borderSide: const BorderSide(color: Color(0xFF008542), width: 1.5),
+                borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
               ),
             ),
           ),

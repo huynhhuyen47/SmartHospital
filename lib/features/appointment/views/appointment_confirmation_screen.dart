@@ -59,7 +59,7 @@ class _AppointmentConfirmationScreenState
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF008542),
+                      color: AppColors.primary,
                     ),
                   ),
                   IconButton(
@@ -118,18 +118,18 @@ class _AppointmentConfirmationScreenState
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFE8F5E9),
+                  color: AppColors.primaryLight,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Row(
                   children: const [
                     Icon(
-                        Icons.info_outline, color: Color(0xFF008542), size: 18),
+                        Icons.info_outline, color: AppColors.primary, size: 18),
                     SizedBox(width: 8),
                     Expanded(
                       child: Text(
                         'Sau khi đặt lịch thành công, bạn sẽ nhận được thông báo xác nhận.',
-                        style: TextStyle(color: Color(0xFF008542),
+                        style: TextStyle(color: AppColors.primary,
                             fontSize: 12),
                       ),
                     ),
@@ -142,7 +142,7 @@ class _AppointmentConfirmationScreenState
                   Expanded(
                     child: OutlinedButton(
                       style: OutlinedButton.styleFrom(
-                        side: const BorderSide(color: Color(0xFF008542)),
+                        side: const BorderSide(color: AppColors.primary),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(24),
                         ),
@@ -152,7 +152,7 @@ class _AppointmentConfirmationScreenState
                       child: const Text(
                         'Hủy',
                         style: TextStyle(
-                          color: Color(0xFF008542),
+                          color: AppColors.primary,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -162,7 +162,7 @@ class _AppointmentConfirmationScreenState
                   Expanded(
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF008542),
+                        backgroundColor: AppColors.primary,
                         elevation: 0,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(24),
@@ -225,7 +225,7 @@ class _AppointmentConfirmationScreenState
     return Scaffold(
       backgroundColor: const Color(0xFFF9FBF8),
       appBar: AppBar(
-        backgroundColor: const Color(0xFF008542),
+        backgroundColor: AppColors.primary,
         elevation: 0,
         centerTitle: true,
         leading: IconButton(
@@ -273,14 +273,14 @@ class _AppointmentConfirmationScreenState
                 children: [
                   Row(
                     children: const [
-                      Icon(Icons.check_box, color: Color(0xFF008542), size: 22),
+                      Icon(Icons.check_box, color: AppColors.primary, size: 22),
                       SizedBox(width: 6),
                       Text(
                         'Xác nhận thông tin đặt lịch',
                         style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF008542)),
+                            color: AppColors.primary),
                       ),
                     ],
                   ),
@@ -299,7 +299,7 @@ class _AppointmentConfirmationScreenState
                         'Triệu chứng/Lý do khám:',
                         style: TextStyle(
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF008542),
+                            color: AppColors.primary,
                             fontSize: 14),
                       ),
                     ],
@@ -309,7 +309,7 @@ class _AppointmentConfirmationScreenState
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: const Color(0xFF008542)),
+                      border: Border.all(color: AppColors.primary),
                     ),
                     child: Column(
                       children: [
@@ -405,7 +405,7 @@ class _AppointmentConfirmationScreenState
                 Expanded(
                   child: OutlinedButton(
                     style: OutlinedButton.styleFrom(
-                      side: const BorderSide(color: Color(0xFF008542)),
+                      side: const BorderSide(color: AppColors.primary),
                       shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(24)),
                       padding: const EdgeInsets.symmetric(vertical: 14),
@@ -413,7 +413,7 @@ class _AppointmentConfirmationScreenState
                     onPressed: () => Navigator.pop(context),
                     child: const Text('Quay lại',
                         style: TextStyle(
-                            color: Color(0xFF008542),
+                            color: AppColors.primary,
                             fontWeight: FontWeight.bold)),
                   ),
                 ),
@@ -421,7 +421,7 @@ class _AppointmentConfirmationScreenState
                 Expanded(
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF008542),
+                      backgroundColor: AppColors.primary,
                       elevation: 0,
                       shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(24)),
