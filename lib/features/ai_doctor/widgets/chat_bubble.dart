@@ -31,7 +31,7 @@ padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 12),
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                   decoration: BoxDecoration(
-                    color: isUser ? AppColors.primaryDark : Colors.white,
+                    color: isUser ? AppColors.primary : Colors.white,
                     borderRadius: BorderRadius.only(
                       topLeft: const Radius.circular(18),
                       topRight: const Radius.circular(18),
@@ -82,7 +82,7 @@ padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 12),
     return Container(
       width: 36,
       height: 36,
-      decoration: const BoxDecoration(color: AppColors.primaryDark, shape: BoxShape.circle),
+      decoration: const BoxDecoration(color: AppColors.primary, shape: BoxShape.circle),
       child: const Icon(Icons.local_hospital_rounded, color: Colors.white, size: 20),
     );
   }

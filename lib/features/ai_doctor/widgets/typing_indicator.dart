@@ -58,7 +58,7 @@ class _TypingIndicatorState extends State<TypingIndicator>
             width: 36,
             height: 36,
             decoration: const BoxDecoration(
-              color: AppColors.primaryDark,
+              color: AppColors.primary,
               shape: BoxShape.circle,
             ),
             child: const Icon(
@@ -99,7 +99,7 @@ class _TypingIndicatorState extends State<TypingIndicator>
                         width: 8,
                         height: 8,
                         decoration: const BoxDecoration(
-                          color: AppColors.primaryDark,
+                          color: AppColors.primary,
                           shape: BoxShape.circle,
                         ),
                       ),
