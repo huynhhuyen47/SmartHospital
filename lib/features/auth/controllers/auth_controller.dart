@@ -45,13 +45,19 @@ class AuthController {
           bhxh: '',
           bloodType: '',
           dateOfBirth: dob,
-            gender: '',
-            address: '',
-            emergencyContact:'',
+          gender: '',
+          address: '',
+          emergencyContact:'',
         );
         
-        await _firestoreService.saveUserRecord(newUser);
-        return true;
+        try {
+          await _firestoreService.saveUserRecord(newUser);
+          return true;
+        } catch (e) {
+          // Xóa tài khoản Auth nếu lưu Firestore thất bại (Rollback)
+          await credential.user!.delete();
+          throw Exception('Lỗi khi lưu thông tin: $e');
+        }
       }
       return false;
     } catch (e) {

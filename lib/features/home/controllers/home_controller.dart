@@ -1,6 +1,27 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
+import '../../../services/firebase/auth_service.dart';
+import '../../../services/firebase/firestore_service.dart';
 
 class HomeController extends ChangeNotifier {
+  final AuthService _authService = AuthService();
+  final FirestoreService _firestoreService = FirestoreService();
+  String userName = 'Khách';
+
+  HomeController() {
+    _loadUserName();
+  }
+
+  Future<void> _loadUserName() async {
+    final user = _authService.currentUser;
+    if (user != null) {
+      final userProfile = await _firestoreService.getUserProfile(user.uid);
+      if (userProfile != null) {
+        userName = userProfile.fullName ?? 'Chưa cập nhật';
+        notifyListeners();
+      }
+    }
+  }
+
   int currentBannerIndex = 0;
   final PageController pageController = PageController();
 

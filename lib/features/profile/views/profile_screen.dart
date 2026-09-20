@@ -37,9 +37,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   void _handleLogout() async {
     await _authController.logout();
     if (!mounted) return;
-    Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (_) => const LoginScreen()),
-    );
+    Navigator.of(context).popUntil((route) => route.isFirst);
   }
 
   @override

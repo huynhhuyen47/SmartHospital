@@ -35,9 +35,7 @@ class _LoginScreenState extends State<LoginScreen> {
       
       if (success) {
         if (!mounted) return;
-        Navigator.of(context).pushReplacement(
-          MaterialPageRoute(builder: (_) => const ProfileScreen()),
-        );
+        Navigator.of(context).popUntil((route) => route.isFirst);
       }
     }
   }

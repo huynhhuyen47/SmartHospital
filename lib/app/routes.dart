@@ -17,7 +17,7 @@ import '../features/payment/views/my_appointments_screen.dart';
 import '../features/payment/views/payment_screen.dart';
 import '../features/payment/views/payment_success_screen.dart';
 import '../features/profile/views/profile_screen.dart';
-import '../shared/layouts/main_navigation_shell.dart';
+import '../shared/layouts/auth_wrapper.dart';
 
 class AppRoutes {
   static const String main = '/';
@@ -43,7 +43,7 @@ class AppRoutes {
   static Route<dynamic> onGenerateRoute(RouteSettings settings) {
     switch (settings.name) {
       case main:
-        return MaterialPageRoute(builder: (_) => const MainNavigationShell());
+        return MaterialPageRoute(builder: (_) => const AuthWrapper());
       case login:
         return MaterialPageRoute(builder: (_) => const LoginScreen());
       case register:
