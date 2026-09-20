@@ -12,6 +12,8 @@ class AppointmentModel {
   final double fee;
   final String status;
   final String symptoms; // triệu chứng
+  final String hospital;
+  final String clinicRoom;
 
   AppointmentModel({
     required this.appointmentId,
@@ -25,6 +27,8 @@ class AppointmentModel {
     required this.fee,
     required this.status,
     required this.symptoms,
+    this.hospital = '',
+    this.clinicRoom = '',
   });
 
   factory AppointmentModel.fromJson(Map<String, dynamic> json) {
@@ -43,6 +47,8 @@ class AppointmentModel {
       fee: (json['fee'] ?? 0).toDouble(),
       status: json['status'] ?? 'Chờ xác nhận',
       symptoms: json['symptoms'] ?? '',
+      hospital: json['hospital'] ?? '',
+      clinicRoom: json['clinicRoom'] ?? '',
     );
   }
 
@@ -59,6 +65,8 @@ class AppointmentModel {
       'fee': fee,
       'status': status,
       'symptoms': symptoms,
+      'hospital': hospital,
+      'clinicRoom': clinicRoom,
     };
   }
 }

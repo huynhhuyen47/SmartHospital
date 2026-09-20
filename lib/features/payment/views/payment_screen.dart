@@ -17,32 +17,75 @@ class PaymentScreen extends StatefulWidget {
 class _PaymentScreenState extends State<PaymentScreen> {
   bool _isProcessing = false;
 
+  // ✅ FIX: Lưu appointment vào state — chỉ tạo 1 lần duy nhất
+  // Nếu tạo trong build(), mỗi lần setState() chạy sẽ sinh ID mới → mất đồng bộ
+  AppointmentModel? _appointment;
+  bool _appointmentReady = false;
+
+  /// Parse date string "dd/MM/yyyy" + time string "HH:mm" thành DateTime
+  DateTime _parseDateTime(String? dateStr, String? timeStr) {
+    try {
+      final now = DateTime.now();
+      if (dateStr == null || timeStr == null) return now;
+      final parts = dateStr.split('/');
+      if (parts.length != 3) return now;
+      final day = int.parse(parts[0]);
+      final month = int.parse(parts[1]);
+      final year = int.parse(parts[2]);
+      final timeParts = timeStr.split(':');
+      final hour = timeParts.isNotEmpty ? int.tryParse(timeParts[0]) ?? 0 : 0;
+      final minute = timeParts.length > 1 ? int.tryParse(timeParts[1]) ?? 0 : 0;
+      return DateTime(year, month, day, hour, minute);
+    } catch (_) {
+      return DateTime.now();
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Chỉ khởi tạo appointment 1 lần — tránh tạo ID mới mỗi khi build() chạy lại
+    if (!_appointmentReady) {
+      _appointmentReady = true;
+      final args = ModalRoute.of(context)?.settings.arguments;
+      if (args is AppointmentModel) {
+        _appointment = args;
+      } else {
+        final apptController = AppointmentController();
+        final now = DateTime.now();
+        final dateTime = _parseDateTime(
+          apptController.selectedDate,
+          apptController.selectedTime,
+        );
+        _appointment = AppointmentModel(
+          appointmentId: 'AP${now.millisecondsSinceEpoch}',
+          treatmentCode: 'BV${now.millisecondsSinceEpoch.toString().substring(5, 11)}',
+          patientId: 'P24130004',
+          patientName: apptController.patientName.isNotEmpty
+              ? apptController.patientName
+              : 'Bệnh nhân',
+          doctorId: 'DOC01',
+          doctorName: (apptController.selectedDoctor != null &&
+                  apptController.selectedDoctor!.isNotEmpty)
+              ? apptController.selectedDoctor!
+              : 'BS. Chưa chỉ định',
+          department: apptController.selectedDepartment ?? 'Chưa chọn khoa',
+          dateTime: dateTime,
+          fee: 300000.0,
+          status: 'Chờ thanh toán',
+          symptoms: apptController.symptom,
+          hospital: apptController.selectedHospital ?? '',
+          clinicRoom: apptController.selectedClinicRoom ?? '',        );
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final appointmentController = AppointmentController();
-    final args = ModalRoute.of(context)?.settings.arguments;
-    
-    AppointmentModel appointment;
-    if (args is AppointmentModel) {
-      appointment = args;
-    } else {
-      final now = DateTime.now();
-      final fee = 300000.0;
-      appointment = AppointmentModel(
-        appointmentId: 'AP${now.millisecondsSinceEpoch.toString().substring(7)}',
-        treatmentCode: 'BV24130004',
-        patientId: 'P24130004',
-        patientName: appointmentController.patientName.isNotEmpty ? appointmentController.patientName : 'Trang Hải An',
-        doctorId: 'DOC01',
-        doctorName: appointmentController.selectedDoctor != null && appointmentController.selectedDoctor!.isNotEmpty 
-            ? appointmentController.selectedDoctor! 
-            : 'BS. Nguyễn Văn A',
-        department: appointmentController.selectedDepartment ?? 'Khoa Tim Mạch',
-        dateTime: now,
-        fee: fee,
-        status: 'Chờ thanh toán',
-        symptoms: appointmentController.displaySymptom,
-      );
+    // ✅ Dùng _appointment đã được tạo cố định — không tạo lại mỗi lần build
+    final appointment = _appointment;
+    if (appointment == null) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
 
     final formatter = NumberFormat.currency(locale: 'vi_VN', symbol: 'VNĐ');
@@ -176,6 +219,8 @@ class _PaymentScreenState extends State<PaymentScreen> {
                           fee: appointment.fee,
                           status: 'Đã xác nhận',
                           symptoms: appointment.symptoms,
+                          hospital: appointment.hospital,
+                          clinicRoom: appointment.clinicRoom,
                         );
 
                         Navigator.pushReplacementNamed(

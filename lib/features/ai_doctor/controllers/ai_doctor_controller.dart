@@ -1,11 +1,12 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
 import '../../../models/chat_message_model.dart';
 import '../../../services/ai/gemini_service.dart';
+import '../../../data/repositories/hospital_repository.dart';
 
 class AiDoctorController extends ChangeNotifier {
   final GeminiService _geminiService;
+  final HospitalRepository _repository = HospitalRepository();
 
   AiDoctorController({
     required GeminiService geminiService,
@@ -14,7 +15,7 @@ class AiDoctorController extends ChangeNotifier {
   final List<ChatMessage> messages = [
     ChatMessage(
       text: '''
-👋 Xin chào! Tôi là trợ lý AI của Bệnh viện Bạch Mai.
+👋 Xin chào! Tôi là trợ lý AI của Smart Hospital.
 
 Tôi có thể giúp bạn:
 - Tư vấn sơ bộ về sức khỏe
@@ -39,7 +40,7 @@ Bạn có câu hỏi gì cho tôi?
   // ============================================================
 
   Future<void> sendMessage(String text) async {
-    if (text.trim().isEmpty) return;
+    if (text.trim().isEmpty || isTyping) return;
 
     final question = text.trim();
 
@@ -65,11 +66,11 @@ Bạn có câu hỏi gì cho tôi?
       // 2. Lấy dữ liệu bác sĩ trực tiếp từ Firebase
       // --------------------------------------------------------
 
-      final dynamicContext = await _fetchHospitalContext();
+      final dynamicContext = await _repository.buildContext(question);
 
-      print('========== FIREBASE CONTEXT ==========');
-      print(dynamicContext);
-      print('======================================');
+      debugPrint('========== FIREBASE CONTEXT ==========');
+      debugPrint(dynamicContext);
+      debugPrint('======================================');
 
       // --------------------------------------------------------
       // 3. Gửi câu hỏi + dữ liệu Firebase cho Gemini
@@ -92,7 +93,7 @@ Bạn có câu hỏi gì cho tôi?
         ),
       );
     } catch (e) {
-      print('LỖI CONTROLLER: $e');
+      debugPrint('LỖI CONTROLLER: $e');
 
       messages.add(
         ChatMessage(
@@ -108,101 +109,7 @@ Bạn có câu hỏi gì cho tôi?
     }
   }
 
-  Future<String> _fetchHospitalContext() async {
-    final firestore = FirebaseFirestore.instance;
 
-    final buffer = StringBuffer();
-
-    // ============================================================
-    // THÔNG TIN BỆNH VIỆN
-    // ============================================================
-
-    final hospitalSnapshot = await firestore
-        .collection('hospital_info')
-        .get();
-
-    buffer.writeln('''
-==============================
-THÔNG TIN BỆNH VIỆN
-==============================
-''');
-
-    for (final doc in hospitalSnapshot.docs) {
-      buffer.writeln('''
-DOCUMENT ID: ${doc.id}
-DATA:
-${doc.data()}
-''');
-    }
-
-    // ============================================================
-    // KHOA
-    // ============================================================
-
-    final departmentSnapshot = await firestore
-        .collection('departments')
-        .get();
-
-    buffer.writeln('''
-==============================
-DANH SÁCH KHOA
-==============================
-''');
-
-    for (final doc in departmentSnapshot.docs) {
-      buffer.writeln('''
-DOCUMENT ID: ${doc.id}
-DATA:
-${doc.data()}
-''');
-    }
-
-    // ============================================================
-    // BÁC SĨ
-    // ============================================================
-
-    final doctorSnapshot = await firestore
-        .collection('doctors')
-        .get();
-
-    buffer.writeln('''
-==============================
-THÔNG TIN BÁC SĨ
-==============================
-''');
-
-    for (final doc in doctorSnapshot.docs) {
-      buffer.writeln('''
-DOCUMENT ID: ${doc.id}
-DATA:
-${doc.data()}
-''');
-    }
-
-    // ============================================================
-    // DỊCH VỤ
-    // ============================================================
-
-    final serviceSnapshot = await firestore
-        .collection('services')
-        .get();
-
-    buffer.writeln('''
-==============================
-DỊCH VỤ BỆNH VIỆN
-==============================
-''');
-
-    for (final doc in serviceSnapshot.docs) {
-      buffer.writeln('''
-DOCUMENT ID: ${doc.id}
-DATA:
-${doc.data()}
-''');
-    }
-
-    return buffer.toString();
-  }
 
   // ============================================================
   // XÓA LỊCH SỬ CHAT

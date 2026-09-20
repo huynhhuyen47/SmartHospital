@@ -43,45 +43,46 @@ class AppRoutes {
   static Route<dynamic> onGenerateRoute(RouteSettings settings) {
     switch (settings.name) {
       case main:
-        return MaterialPageRoute(builder: (_) => const MainNavigationShell());
+        return MaterialPageRoute(settings: settings, builder: (_) => const MainNavigationShell());
       case login:
-        return MaterialPageRoute(builder: (_) => const LoginScreen());
+        return MaterialPageRoute(settings: settings, builder: (_) => const LoginScreen());
       case register:
-        return MaterialPageRoute(builder: (_) => const RegisterScreen());
+        return MaterialPageRoute(settings: settings, builder: (_) => const RegisterScreen());
       case home:
-        return MaterialPageRoute(builder: (_) => const HomeScreen());
+        return MaterialPageRoute(settings: settings, builder: (_) => const HomeScreen());
       case appointment:
-        return MaterialPageRoute(builder: (_) => const AppointmentScreen());
+        return MaterialPageRoute(settings: settings, builder: (_) => const AppointmentScreen());
       case selectPatient:
-        return MaterialPageRoute(builder: (_) => const SelectPatientScreen());
+        return MaterialPageRoute(settings: settings, builder: (_) => const SelectPatientScreen());
       case selectDepartment:
-        return MaterialPageRoute(builder: (_) => const SelectDepartmentScreen());
+        return MaterialPageRoute(settings: settings, builder: (_) => const SelectDepartmentScreen());
       case selectDoctor:
-        return MaterialPageRoute(builder: (_) => const SelectDoctorScreen());
+        return MaterialPageRoute(settings: settings, builder: (_) => const SelectDoctorScreen());
       case selectDate:
-        return MaterialPageRoute(builder: (_) => const SelectDateScreen());
+        return MaterialPageRoute(settings: settings, builder: (_) => const SelectDateScreen());
       case selectTime:
-        return MaterialPageRoute(builder: (_) => const SelectTimeScreen());
+        return MaterialPageRoute(settings: settings, builder: (_) => const SelectTimeScreen());
       case appointmentConfirmation:
-        return MaterialPageRoute(builder: (_) => const AppointmentConfirmationScreen());
+        return MaterialPageRoute(settings: settings, builder: (_) => const AppointmentConfirmationScreen());
       case payment:
-        return MaterialPageRoute(builder: (_) => const PaymentScreen());
+        return MaterialPageRoute(settings: settings, builder: (_) => const PaymentScreen());
       case paymentSuccess:
-        return MaterialPageRoute(builder: (_) => const PaymentSuccessScreen());
+        return MaterialPageRoute(settings: settings, builder: (_) => const PaymentSuccessScreen());
       case appointmentTicket:
-        return MaterialPageRoute(builder: (_) => const AppointmentTicketScreen());
+        return MaterialPageRoute(settings: settings, builder: (_) => const AppointmentTicketScreen());
       case myAppointments:
-        return MaterialPageRoute(builder: (_) => const MyAppointmentsScreen());
+        return MaterialPageRoute(settings: settings, builder: (_) => const MyAppointmentsScreen());
       case maps:
-        return MaterialPageRoute(builder: (_) => const MapsScreen());
+        return MaterialPageRoute(settings: settings, builder: (_) => const MapsScreen());
       case notification:
-        return MaterialPageRoute(builder: (_) => const NotificationScreen());
+        return MaterialPageRoute(settings: settings, builder: (_) => const NotificationScreen());
       case aiDoctor:
-        return MaterialPageRoute(builder: (_) => const AiDoctorScreen());
+        return MaterialPageRoute(settings: settings, builder: (_) => const AiDoctorScreen());
       case profile:
-        return MaterialPageRoute(builder: (_) => const ProfileScreen());
+        return MaterialPageRoute(settings: settings, builder: (_) => const ProfileScreen());
       default:
         return MaterialPageRoute(
+          settings: settings,
           builder: (_) => const Scaffold(
             body: Center(child: Text('Route not found')),
           ),
