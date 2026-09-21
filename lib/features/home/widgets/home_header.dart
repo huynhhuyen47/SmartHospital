@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:smarthospital/shared/theme/app_colors.dart';
 import '../../../app/routes.dart';
 
@@ -17,24 +17,47 @@ class HomeHeader extends StatelessWidget implements PreferredSizeWidget {
       elevation: 0.5,
       centerTitle: false,
       titleSpacing: NavigationToolbar.kMiddleSpacing,
-      title: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      title: Row(
         children: [
-          const Text(
-            'SMART HOSPITAL',
-            style: TextStyle(
-              color: AppColors.primary,
-              fontWeight: FontWeight.bold,
-              fontSize: 18,
-              height: 1.5,
+          Container(
+            width: 40,
+            height: 40,
+            decoration: const BoxDecoration(
+              shape: BoxShape.circle,
+            ),
+            child: ClipOval(
+              child: Image.asset(
+                'assets/images/logo.png',
+                fit: BoxFit.contain,
+                errorBuilder: (_, __, ___) => const Icon(
+                  Icons.local_hospital,
+                  color: AppColors.primary,
+                  size: 32,
+                ),
+              ),
             ),
           ),
-          Text(
-            'XIN CHÀO: ${userName.toUpperCase()}',
-            style: const TextStyle(
-              color: Colors.grey,
-              fontSize: 14,
-            ),
+          const SizedBox(width: 10),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'SMART HOSPITAL',
+                style: TextStyle(
+                  color: AppColors.primary,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 17,
+                  height: 1.2,
+                ),
+              ),
+              Text(
+                'XIN CHÀO: ${userName.toUpperCase()}',
+                style: const TextStyle(
+                  color: Colors.grey,
+                  fontSize: 12,
+                ),
+              ),
+            ],
           ),
         ],
       ),

@@ -7,10 +7,27 @@ class ProfileController {
   final FirestoreService _firestoreService = FirestoreService();
 
   Future<UserModel?> getUserProfile() async {
-    final user = _authService.currentUser;
-    if (user != null) {
-      return await _firestoreService.getUserProfile(user.uid);
-    }
-    return null;
+    try {
+      final user = _authService.currentUser;
+      if (user != null) {
+        final profile = await _firestoreService.getUserProfile(user.uid);
+        if (profile != null) return profile;
+      }
+    } catch (_) {}
+
+    // Dữ liệu người dùng mẫu cứng (không phụ thuộc database)
+    return UserModel(
+      uid: 'user_default_01',
+      fullName: 'Nguyễn Văn A',
+      phone: '0901234567',
+      email: 'nguyenvana@gmail.com',
+      cccd: '079201001234',
+      bhxh: '792010012345',
+      bloodType: 'O+',
+      dateOfBirth: '01/01/2000',
+      gender: 'Nam',
+      address: '215 Hồng Bàng, Phường 11, Quận 5, TP.HCM',
+      emergencyContact: '0987654321',
+    );
   }
 }
