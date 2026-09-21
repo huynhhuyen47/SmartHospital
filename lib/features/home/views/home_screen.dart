@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:smarthospital/shared/theme/app_colors.dart';
 import '../../../app/routes.dart';
 import '../../appointment/widgets/department_card.dart';
@@ -36,7 +36,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF7F9F8),
-      appBar: const HomeHeader(userName: 'NGUYỄN VĂN A'),
+      appBar: HomeHeader(userName: _controller.userName),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
         child: Column(

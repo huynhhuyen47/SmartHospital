@@ -25,6 +25,22 @@
     required this.emergencyContact,
   });
 
+  // factory UserModel.fromMap(Map<String, dynamic> map, String documentId) {
+  //   return UserModel(
+  //     uid: documentId,
+  //     fullName: map['fullName'] as String?,
+  //     dateOfBirth: map['dob'] as String?,
+  //     cccd: map['idNumber'] as String?,
+  //     phone: map['phoneNumber'] as String?,
+  //     email: map['email'] as String?,
+  //     // bhxh: map['username'] as String?,
+  //     gender: map['gender'] as String?,
+  //     bhxh: map['healthInsuranceNumber'] ?? map['bhyt'] as String?,
+  //     bloodType: map['bloodType'] as String?,
+  //     emergencyContact: map['emergencyContact'] as String?,
+  //   );
+  // }
+
   // Chuyển JSON từ Firebase thành Object
   factory UserModel.fromJson(Map<String, dynamic> json) {
     return UserModel(
