@@ -14,162 +14,144 @@ class AppointmentTicketScreen extends StatefulWidget {
 
 class _AppointmentTicketScreenState extends State<AppointmentTicketScreen> {
   static const Color _green = AppColors.primaryDark;
-  // Khởi tạo Controller
-  final AppointmentTicketController _controller = AppointmentTicketController();
-  int unreadNotifications = 0;
+  // Tạo controller MỚI mỗi lần screen này được tạo (không dùng singleton)
+  late final AppointmentTicketController _controller;
+
+  bool _initialized = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AppointmentTicketController();
+  }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    // Nạp dữ liệu từ màn hình trước vào Controller
-    final args = ModalRoute.of(context)?.settings.arguments;
-    if (args is AppointmentModel) {
-      _controller.initData(args);
-    } else {
-      _controller.initData(null);
+    // Chỉ initData lần đầu — tránh reset state khi navigate back
+    if (!_initialized) {
+      _initialized = true;
+      final args = ModalRoute.of(context)?.settings.arguments;
+      if (args is AppointmentModel) {
+        _controller.initData(args);
+      } else {
+        _controller.initData(null);
+      }
     }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     // Dùng ListenableBuilder để View tự động lắng nghe Controller
     return Scaffold(
-      backgroundColor: Colors.white,
-      body: SafeArea(
-        bottom: false,
-        child: ListenableBuilder(
-            listenable: _controller,
-            builder: (context, child) {
-              if (_controller.appointment == null) {
-                return _buildEmptyState(context);
-              }
-
-              final data = _controller.appointment!;
-
-              return Column(
-                children: [
-                  _buildHeader(context),
-                  Expanded(
-                    child: Container(
-                      color: AppColors.background,
-                      child: SingleChildScrollView(
-                        padding: const EdgeInsets.all(16),
-                        child: Container(
-                          padding: const EdgeInsets.all(20),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(12),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black.withValues(alpha: 0.05),
-                                blurRadius: 10,
-                                offset: const Offset(0, 4),
-                              )
-                            ],
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              _buildCodeCard(context, data),
-                              const SizedBox(height: 20),
-                              _buildPatientCard(data),
-                              const SizedBox(height: 20),
-                              _buildDoctorCard(data),
-                              const SizedBox(height: 20),
-                              _buildClinicCard(data),
-                              const SizedBox(height: 24),
-                              _buildDateTimeRow(data),
-                              const SizedBox(height: 20),
-                              _buildFeeSessionRow(data),
-                              if (data.symptoms.isNotEmpty) ...[
-                                const SizedBox(height: 24),
-                                _buildSymptomsCard(data),
-                              ],
-                              const SizedBox(height: 24),
-                              _buildCancelButton(context, data),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              );
-            }
+      backgroundColor: AppColors.background,
+      appBar: AppBar(
+        backgroundColor: AppColors.primary,
+        elevation: 0,
+        centerTitle: true,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: Colors.white),
+          onPressed: () => Navigator.pop(context),
         ),
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: const [
+            Icon(Icons.local_hospital, color: Colors.white, size: 20),
+            SizedBox(width: 8),
+            Text('Lịch hẹn đã đăng ký', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
+          ],
+        ),
+      ),
+      body: ListenableBuilder(
+          listenable: _controller,
+          builder: (context, child) {
+            if (_controller.appointment == null) {
+              return _buildEmptyState(context);
+            }
+
+            final data = _controller.appointment!;
+
+            return SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: Container(
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(12),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.05),
+                      blurRadius: 10,
+                      offset: const Offset(0, 4),
+                    )
+                  ],
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _buildCodeCard(context, data),
+                    const SizedBox(height: 20),
+                    _buildPatientCard(data),
+                    const SizedBox(height: 20),
+                    _buildDoctorCard(data),
+                    const SizedBox(height: 20),
+                    _buildClinicCard(data),
+                    const SizedBox(height: 24),
+                    _buildDateTimeRow(data),
+                    const SizedBox(height: 20),
+                    _buildFeeSessionRow(data),
+                    if (data.symptoms.isNotEmpty) ...[
+                      const SizedBox(height: 24),
+                      _buildSymptomsCard(data),
+                    ],
+                    if (!_controller.isCancelled) ...[
+                      const SizedBox(height: 24),
+                      _buildCancelButton(context, data),
+                    ],
+                  ],
+                ),
+              ),
+            );
+          }
       ),
     );
   }
 
-  Widget _buildHeader(BuildContext context) {
-    return Container(
-      color: Colors.white,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      child: Row(
+
+  Widget _buildEmptyState(BuildContext context) {
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: _green, width: 1.5)),
-            child: const Center(child: Icon(Icons.local_hospital, color: _green, size: 24)),
+          Icon(Icons.event_busy, size: 72, color: Colors.grey.shade400),
+          const SizedBox(height: 16),
+          Text(
+            'Chưa có lịch hẹn nào',
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.grey.shade600),
           ),
-          const SizedBox(width: 12),
-          const Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('BỆNH VIỆN BẠCH MAI', style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: _green)),
-                Text('LỊCH HẸN ĐÃ ĐĂNG KÝ', style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: _green)),
-              ],
-            ),
-          ),
-          Stack(
-            clipBehavior: Clip.none,
-            children: [
-              const Icon(Icons.notifications, color: _green, size: 28),
-              if (unreadNotifications > 0)
-                Positioned(
-                  top: -2,
-                  right: -2,
-                  child: Container(
-                    padding: const EdgeInsets.all(4),
-                    decoration: const BoxDecoration(color: AppColors.danger, shape: BoxShape.circle),
-                    child: Text(unreadNotifications.toString(), style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold)),
-                  ),
-                ),
-            ],
-          ),
-          const SizedBox(width: 12),
-          const Icon(Icons.qr_code_scanner, color: _green, size: 28),
         ],
       ),
     );
   }
 
-  Widget _buildEmptyState(BuildContext context) {
-    return Column(
-      children: [
-        _buildHeader(context),
-        Expanded(
-          child: Container(
-            color: AppColors.background,
-            child: Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(Icons.event_busy, size: 72, color: Colors.grey.shade400),
-                  const SizedBox(height: 16),
-                  Text(
-                    'Chưa có lịch hẹn nào',
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.grey.shade600),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
+  /// Trả về màu badge tương ứng với trạng thái lịch hẹn
+  Color _getStatusColor(String status) {
+    switch (status) {
+      case 'Đã xác nhận':
+        return AppColors.success;
+      case 'Đã hủy':
+        return AppColors.danger;
+      case 'Chờ xác nhận':
+        return Colors.orange;
+      default:
+        return Colors.grey;
+    }
   }
 
   Widget _buildCodeCard(BuildContext context, AppointmentModel data) {    const double buttonWidth = 115.0;
@@ -193,7 +175,10 @@ class _AppointmentTicketScreenState extends State<AppointmentTicketScreen> {
               height: buttonHeight,
               child: Container(
                 alignment: Alignment.center,
-                decoration: BoxDecoration(color: AppColors.success, borderRadius: BorderRadius.circular(20)),
+                decoration: BoxDecoration(
+                  color: _getStatusColor(data.status),
+                  borderRadius: BorderRadius.circular(20),
+                ),
                 child: Text(data.status, style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold)),
               ),
             ),
@@ -246,18 +231,9 @@ class _AppointmentTicketScreenState extends State<AppointmentTicketScreen> {
         children: [
           const Row(children: [Icon(Icons.person, color: _green, size: 18), SizedBox(width: 8), Text('Thông tin bệnh nhân', style: TextStyle(fontWeight: FontWeight.bold, color: _green, fontSize: 14))]),
           const SizedBox(height: 12),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(child: Text('Tên: ${data.patientName}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, height: 1.4))),
-              const SizedBox(width: 8),
-              const Text('Giới tính: Nữ', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
-            ],
-          ),
+          Text('Tên bệnh nhân: ${data.patientName}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, height: 1.4)),
           const SizedBox(height: 8),
-          const Text('SĐT: 0932282952', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
-          const SizedBox(height: 8),
-          const Text('Địa chỉ: .', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+          Text('Mã bệnh nhân: ${data.patientId}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
         ],
       ),
     );
@@ -276,9 +252,9 @@ class _AppointmentTicketScreenState extends State<AppointmentTicketScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('BS. ${data.doctorName}', style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16)),
+              Text(data.doctorName.startsWith('BS') ? data.doctorName : 'BS. ${data.doctorName}', style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16)),
               const SizedBox(height: 4),
-              Text('Khám Nội tiêu hóa [Thạc sỹ/BSCKI]', style: TextStyle(color: Colors.grey.shade500, fontSize: 14, fontWeight: FontWeight.bold)),
+              Text('Khám ${data.department}', style: TextStyle(color: Colors.grey.shade500, fontSize: 14, fontWeight: FontWeight.bold)),
             ],
           ),
         ),
@@ -299,10 +275,9 @@ class _AppointmentTicketScreenState extends State<AppointmentTicketScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('PK ${data.department} (P.705 Nhà K1)', style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 14)),
+                Text(data.clinicRoom.isNotEmpty ? data.clinicRoom : 'Phòng khám ${data.department}', style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 14)),
                 const SizedBox(height: 4),
-                Text('Địa chỉ: Phòng 705 - Tầng 7 - Tòa Nhà K1', style: TextStyle(color: Colors.grey.shade500, fontSize: 13, fontWeight: FontWeight.bold)),
-              ],
+                Text(data.hospital.isNotEmpty ? data.hospital : 'Bệnh viện Smart Hospital', style: TextStyle(color: Colors.grey.shade500, fontSize: 13, fontWeight: FontWeight.bold)),              ],
             ),
           ),
         ],
@@ -326,7 +301,7 @@ class _AppointmentTicketScreenState extends State<AppointmentTicketScreen> {
       children: [
         Expanded(child: _InfoTile(icon: Icons.credit_card, label: 'Phí khám', value: formatter.format(data.fee), iconColor: AppColors.primaryDark)),
         const SizedBox(width: 16),
-        const Expanded(child: _InfoTile(icon: Icons.wb_sunny_outlined, label: 'Loại ca', value: 'Sáng', iconColor: Colors.grey)),
+        Expanded(child: _InfoTile(icon: Icons.wb_sunny_outlined, label: 'Loại ca', value: data.dateTime.hour < 12 ? 'Sáng' : 'Chiều', iconColor: Colors.grey)),
       ],
     );
   }
@@ -450,9 +425,9 @@ class _AppointmentTicketScreenState extends State<AppointmentTicketScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text('Thành công', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15, color: Colors.white)),
+                    Text('Hủy lịch thành công!', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15, color: Colors.white)),
                     SizedBox(height: 4),
-                    Text('Hủy lịch hẹn thành công!', style: TextStyle(fontSize: 13, color: Colors.white)),
+                    Text('Trạng thái lịch hẹn đã được cập nhật.', style: TextStyle(fontSize: 13, color: Colors.white)),
                   ],
                 ),
               ),
@@ -460,7 +435,7 @@ class _AppointmentTicketScreenState extends State<AppointmentTicketScreen> {
           ),
         ),
         margin: EdgeInsets.only(bottom: MediaQuery.of(context).size.height - 180, left: 16, right: 16),
-        duration: const Duration(seconds: 2),
+        duration: const Duration(seconds: 3),
       ),
     );
   }

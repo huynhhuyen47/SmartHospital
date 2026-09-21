@@ -34,10 +34,6 @@ class _AiDoctorScreenState extends State<AiDoctorScreen> {
       'icon': Icons.search_rounded,
       'label': 'Tìm bác sĩ',
     },
-    {
-      'icon': Icons.assignment_rounded,
-      'label': 'Tra kết quả',
-    },
   ];
 
   // ============================================================
@@ -56,6 +52,9 @@ class _AiDoctorScreenState extends State<AiDoctorScreen> {
         apiKey: apiKey,
       ),
     );
+
+    // Auto-scroll khi controller notify (AI reply xong hoặc typing indicator xuất hiện)
+    _controller.addListener(_scrollToBottom);
   }
 
   // ============================================================
@@ -82,6 +81,7 @@ class _AiDoctorScreenState extends State<AiDoctorScreen> {
   // chạy khi widget bị hủy, dùng để giải phóng tài nguyên
   @override
   void dispose() {
+    _controller.removeListener(_scrollToBottom);
     _controller.dispose();
     _scrollController.dispose();
 
@@ -193,96 +193,28 @@ class _AiDoctorScreenState extends State<AiDoctorScreen> {
 
   PreferredSizeWidget _buildAppBar() {
     return AppBar(
-      backgroundColor:
-      AppColors.primaryDark,
-
-      foregroundColor: Colors.white,
-
+      backgroundColor: AppColors.primary,
       elevation: 0,
-
-      leading: IconButton(
-        icon: const Icon(
-          Icons.arrow_back_ios_new_rounded,
-          size: 20,
-        ),
-        onPressed: () {
-          Navigator.of(context).maybePop();
-        },
-      ),
-
-      title: Row(
+      centerTitle: true,
+      automaticallyImplyLeading: false, // Ẩn nút back — đây là tab chính
+      title: const Row(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          // ----------------------------------------------------
-          // HOSPITAL ICON
-          // ----------------------------------------------------
-
-          Container(
-            width: 40,
-            height: 40,
-
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(
-                alpha: 0.25,
-              ),
-              shape: BoxShape.circle,
-
-              border: Border.all(
-                color: Colors.white54,
-                width: 1.5,
-              ),
-            ),
-
-            child: const Icon(
-              Icons.local_hospital_rounded,
+          Icon(Icons.medical_services, color: Colors.white, size: 22),
+          SizedBox(width: 8),
+          Text(
+            'Trợ lý AI',
+            style: TextStyle(
               color: Colors.white,
-              size: 22,
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
             ),
-          ),
-
-          const SizedBox(width: 10),
-
-          // ----------------------------------------------------
-          // TITLE
-          // ----------------------------------------------------
-
-          const Column(
-            crossAxisAlignment:
-            CrossAxisAlignment.start,
-
-            children: [
-              Text(
-                'Trợ lý AI',
-
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight:
-                  FontWeight.w700,
-                  color: Colors.white,
-                  letterSpacing: 0.2,
-                ),
-              ),
-
-              Text(
-                'Bệnh viện Bạch Mai',
-
-                style: TextStyle(
-                  fontSize: 11.5,
-                  color: Colors.white70,
-                  fontWeight:
-                  FontWeight.w400,
-                ),
-              ),
-            ],
           ),
         ],
       ),
-
       actions: [
         IconButton(
-          icon: const Icon(
-            Icons.more_vert_rounded,
-            size: 22,
-          ),
+          icon: const Icon(Icons.more_vert_rounded, size: 22, color: Colors.white),
           onPressed: () {
             _showOptionsMenu(context);
           },
@@ -344,7 +276,12 @@ class _AiDoctorScreenState extends State<AiDoctorScreen> {
   void _handleQuickAction(
       String label,
       ) {
-    _controller.sendMessage(label);
+    const questions = {
+      'Đặt lịch khám': 'Tôi muốn đặt lịch khám thì cần làm gì và bệnh viện có những khoa nào?',
+      'Tìm bác sĩ': 'Bệnh viện có những bác sĩ nào?',
+      'Tra kết quả': 'Tôi muốn tra cứu kết quả khám thì làm thế nào?',
+    };
+    _controller.sendMessage(questions[label] ?? label);
 
     _scrollToBottom();
   }
@@ -398,25 +335,6 @@ class _AiDoctorScreenState extends State<AiDoctorScreen> {
 
                   _controller
                       .clearMessages();
-                },
-              ),
-
-              // ------------------------------------------------
-              // ABOUT
-              // ------------------------------------------------
-
-              ListTile(
-                leading: const Icon(
-                  Icons.info_outline_rounded,
-                  color: AppColors.primaryDark,
-                ),
-
-                title: const Text(
-                  'Về Trợ lý AI',
-                ),
-
-                onTap: () {
-                  Navigator.pop(context);
                 },
               ),
             ],

@@ -1,14 +1,38 @@
 import 'package:flutter/material.dart';
 import '../../../app/routes.dart';
+import '../../../data/repositories/appointment_repository.dart';
 import '../../../models/appointment_model.dart';
 import '../../../shared/theme/app_colors.dart';
 
-class PaymentSuccessScreen extends StatelessWidget {
+class PaymentSuccessScreen extends StatefulWidget {
   const PaymentSuccessScreen({super.key});
 
   @override
+  State<PaymentSuccessScreen> createState() => _PaymentSuccessScreenState();
+}
+
+class _PaymentSuccessScreenState extends State<PaymentSuccessScreen> {
+  AppointmentModel? _appointment;
+  bool _added = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_added) {
+      _added = true;
+      _appointment =
+          ModalRoute.of(context)?.settings.arguments as AppointmentModel?;
+      // Lưu lịch hẹn mới vào repo — chỉ chạy đúng 1 lần
+      if (_appointment != null) {
+        AppointmentRepository().addAppointment(_appointment!);
+      }
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final appointment = ModalRoute.of(context)?.settings.arguments as AppointmentModel?;
+    final appointment = _appointment ??
+        (ModalRoute.of(context)?.settings.arguments as AppointmentModel?);
 
     return Scaffold(
       backgroundColor: Colors.white,
