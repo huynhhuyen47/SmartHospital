@@ -79,13 +79,15 @@ class NotificationService {
   // Hien thong bao ngay lap tuc (dung de test/demo)
   Future<void> showNow({
     required int id,
-    required String doctorName,
-    required String department,
+    String? title,
+    String? body,
+     String? doctorName,
+     String? department,
   }) async {
     await _plugin.show(
       id: id,
-      title: 'Nhac lich kham benh',
-      body: 'Ban co lich kham voi $doctorName - Khoa $department',
+      title: title ?? 'Đặt lịch khám thành công!',
+      body: body ?? 'Bạn có lịch khám với $doctorName - Khoa $department',
       notificationDetails: _details,
     );
   }
