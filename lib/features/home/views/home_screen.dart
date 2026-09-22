@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:smarthospital/shared/theme/app_colors.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../../app/routes.dart';
 import '../../appointment/widgets/department_card.dart';
 import '../controllers/home_controller.dart';
@@ -51,29 +52,14 @@ class _HomeScreenState extends State<HomeScreen> {
               mainAxisSpacing: 12,
               children: [
                 DepartmentCard(
-                  title: 'Quy trình\nkhám bệnh',
-                  icon: Icons.add_box_outlined,
-                  onTap: () {},
-                ),
-                DepartmentCard(
                   title: 'Kết quả\nkhám bệnh',
                   icon: Icons.assignment_outlined,
-                  onTap: () {},
-                ),
-                DepartmentCard(
-                  title: 'Đăng nhập\nKIOSK',
-                  icon: Icons.qr_code_2_outlined,
                   onTap: () {},
                 ),
                 DepartmentCard(
                   title: 'Đặt lịch\nkhám bệnh',
                   icon: Icons.calendar_today,
                   onTap: () => Navigator.pushNamed(context, AppRoutes.selectPatient),
-                ),
-                DepartmentCard(
-                  title: 'Văn bản\nchờ ký',
-                  icon: Icons.edit_note,
-                  onTap: () {},
                 ),
                 DepartmentCard(
                   title: 'Chức năng\nkhác',
@@ -84,15 +70,11 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             const SizedBox(height: 20),
 
-            // 2. Thay thế vùng Banner bằng Nút CẤP CỨU 115 nổi bật
-            SizedBox(
+            // 2. Nút CẤP CỨU 115 nổi bật
+            const SizedBox(
               width: double.infinity,
               height: 56,
-              child: EmergencyButton(
-                onPressed: () {
-                  // Xử lý sự kiện khi bấm nút Cấp cứu (ví dụ: gọi điện thoại 115)
-                },
-              ),
+              child: EmergencyButton(),
             ),
             const SizedBox(height: 24),
 
