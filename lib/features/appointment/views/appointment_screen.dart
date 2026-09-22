@@ -1,5 +1,6 @@
 ﻿import 'package:flutter/material.dart';
 import 'package:smarthospital/shared/theme/app_colors.dart';
+import 'package:smarthospital/services/maps/maps_service.dart';
 import '../../../app/routes.dart';
 import '../controllers/appointment_controller.dart';
 import '../widgets/booking_stepper.dart';
@@ -22,6 +23,9 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
   String? selectedClinicRoom;
 
   void _showHospitalBottomSheet(BuildContext pageContext) {
+    // Lấy danh sách bệnh viện từ mapsService
+    final hospitals = mapsService.danhSachBenhVien;
+
     showModalBottomSheet(
       context: pageContext,
       isScrollControlled: true,
@@ -35,6 +39,7 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
+
               Container(
                 width: 40,
                 height: 4,
@@ -44,6 +49,7 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
+              // Tiêu đề
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -68,17 +74,23 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
               ),
               const Divider(height: 1),
               const SizedBox(height: 12),
-              _buildHospitalItem(
-                modalContext,
-                'BỆNH VIỆN BẠCH MAI - HÀ NỘI',
-                'Số 78, đường Giải Phóng, phường Kim Liên, Hà Nội',
-              ),
-              const Divider(height: 1),
-              _buildHospitalItem(
-                modalContext,
-                'BỆNH VIỆN BẠCH MAI - NINH BÌNH',
-                'Phường Liêm Tuyền, tỉnh Ninh Bình',
-              ),
+
+              // Tự động duyệt qua đúng 3 bệnh viện từ mapsService
+              // Tháo từng Widget ra chèn thẳng vào children
+              ...hospitals.map((hospital) {
+                return Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    _buildHospitalItem(
+                      modalContext,
+                      hospital.name,
+                      hospital.address, // hoặc thuộc tính chứa địa chỉ của model BenhVien
+                    ),
+                    const Divider(height: 1),
+                  ],
+                );
+              }).toList(),
+
               const SizedBox(height: 20),
             ],
           ),

@@ -23,13 +23,42 @@ class DoctorCard extends StatelessWidget {
       ),
       child: ListTile(
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-        leading: CircleAvatar(
-          radius: 24,
-          backgroundColor: AppColors.primaryLight,
-          backgroundImage: doctor.avatarUrl.isNotEmpty ? NetworkImage(doctor.avatarUrl) : null,
-          child: doctor.avatarUrl.isEmpty
-              ? const Icon(Icons.person, color: AppColors.primary, size: 28)
-              : null,
+        leading: ClipRRect(
+          borderRadius: BorderRadius.circular(24),
+          child: SizedBox(
+            width: 48,
+            height: 48,
+            child: doctor.avatarUrl.isNotEmpty
+                ? Image.network(
+              doctor.avatarUrl,
+              fit: BoxFit.cover,
+              // Hiển thị khung chờ khi đang tải
+              loadingBuilder: (context, child, loadingProgress) {
+                if (loadingProgress == null) return child;
+                return Container(
+                  color: AppColors.primaryLight,
+                  child: const Center(
+                    child: SizedBox(
+                      width: 16,
+                      height: 16,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    ),
+                  ),
+                );
+              },
+              // Fallback hiển thị Icon mặc định khi gặp lỗi tải ảnh
+              errorBuilder: (context, error, stackTrace) {
+                return Container(
+                  color: AppColors.primaryLight,
+                  child: const Icon(Icons.person, color: AppColors.primary, size: 28),
+                );
+              },
+            )
+                : Container(
+              color: AppColors.primaryLight,
+              child: const Icon(Icons.person, color: AppColors.primary, size: 28),
+            ),
+          ),
         ),
         title: Text(
           doctor.name,
