@@ -37,7 +37,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
   void _handleLogout() async {
     await _authController.logout();
     if (!mounted) return;
-    Navigator.of(context).popUntil((route) => route.isFirst);
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const LoginScreen(),
+      ),
+          (route) => false,
+    );
+    // Get.offAll() => const LoginScreen();
+    // Navigator.of(context).popUntil((route) => route.isFirst);
   }
 
   @override
@@ -116,7 +124,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             ),
                             TextButton.icon(
                               onPressed: () {
-                                // Xử lý chỉnh sửa
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(content: Text('Tính năng chỉnh sửa đang được phát triển')),
+                                );
                               },
                               icon: const Icon(Icons.edit, size: 16, color: AppColors.primaryDark),
                               label: const Text(
@@ -192,15 +202,27 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 showDivider: false, // Item cuối không có gạch dưới
                               ),
                               const SizedBox(height: 16),
-                              // Nút đăng xuất tạm thời cho việc test
+                              // Nút đăng xuất
                               Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                                child: ElevatedButton(
-                                  onPressed: _handleLogout,
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor: Colors.redAccent,
+                                padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                                child: SizedBox(
+                                  width: double.infinity,
+                                  height: 50,
+                                  child: ElevatedButton.icon(
+                                    onPressed: _handleLogout,
+                                    icon: const Icon(Icons.logout_rounded, color: Colors.white),
+                                    label: const Text(
+                                      'Đăng xuất', 
+                                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
+                                    ),
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: Colors.redAccent,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(25),
+                                      ),
+                                      elevation: 0,
+                                    ),
                                   ),
-                                  child: const Text('Đăng xuất'),
                                 ),
                               ),
                               const SizedBox(height: 16),

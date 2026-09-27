@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
-import '../../../services/firebase/auth_service.dart';
-import '../../../services/firebase/firestore_service.dart';
+import '../../../services/mock_auth_service.dart';
 
 class HomeController extends ChangeNotifier {
-  final AuthService _authService = AuthService();
-  final FirestoreService _firestoreService = FirestoreService();
+  final MockAuthService _mockAuthService = MockAuthService();
   String userName = 'Khách';
 
   HomeController() {
@@ -12,13 +10,10 @@ class HomeController extends ChangeNotifier {
   }
 
   Future<void> _loadUserName() async {
-    final user = _authService.currentUser;
-    if (user != null) {
-      final userProfile = await _firestoreService.getUserProfile(user.uid);
-      if (userProfile != null) {
-        userName = userProfile.fullName ?? 'Chưa cập nhật';
-        notifyListeners();
-      }
+    final userProfile = _mockAuthService.currentUser;
+    if (userProfile != null) {
+      userName = userProfile.fullName ?? 'Chưa cập nhật';
+      notifyListeners();
     }
   }
 

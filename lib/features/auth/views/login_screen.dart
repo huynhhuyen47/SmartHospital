@@ -59,8 +59,7 @@ class _LoginScreenState extends State<LoginScreen> {
             children: [
               // Logo Bệnh viện (Giả lập bằng icon tạm nếu chưa có hình ảnh)
               Container(
-                width: 80,
-                height: 80,
+                width: 80,height: 80,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   border: Border.all(color: AppColors.primaryDark, width: 2),
@@ -70,26 +69,17 @@ class _LoginScreenState extends State<LoginScreen> {
               const SizedBox(height: 16),
               const Text(
                 'SMART HOSPITAL',
-                style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.primaryDark,
-                ),
+                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppColors.primaryDark,),
                 textAlign: TextAlign.center,
               ),
               const Text(
                 '------------',
-                style: TextStyle(
-                  fontSize: 14,
-                  color: Colors.grey,
-                ),
+                style: TextStyle(fontSize: 14, color: Colors.grey,),
               ),
               const SizedBox(height: 16),
               const Text(
                 'Chào mừng bạn đến với Smart hospital!',
-                style: TextStyle(
-                  fontSize: 16,
-                  color: Colors.black87,
+                style: TextStyle( fontSize: 16, color: Colors.black87,
                 ),
               ),
               const SizedBox(height: 32),

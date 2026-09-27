@@ -11,6 +11,7 @@ class RegisterScreen extends StatefulWidget {
 }
 
 class _RegisterScreenState extends State<RegisterScreen> {
+
   final _formKey = GlobalKey<FormState>();
   final _passwordController = TextEditingController();
   final _fullNameController = TextEditingController();
@@ -74,28 +75,20 @@ class _RegisterScreenState extends State<RegisterScreen> {
             children: [
               const Text(
                 'SMART HOSPITAL',
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.primaryDark,
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: AppColors.primaryDark,
                 ),
                 textAlign: TextAlign.center,
               ),
               const Text(
-                'Smart hospital',
-                style: TextStyle(fontSize: 12, color: Colors.grey),
+                'Smart hospital', style: TextStyle(fontSize: 12, color: Colors.grey),
               ),
               const SizedBox(height: 24),
               const Text(
                 'ĐĂNG KÝ TÀI KHOẢN',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black87,
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.black87,
                 ),
               ),
               const SizedBox(height: 24),
-
               // Form box
               Container(
                 padding: const EdgeInsets.all(24.0),
@@ -200,10 +193,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         obscureText: _obscurePassword,
                         suffixIcon: IconButton(
                           icon: Icon(
-                            _obscurePassword
-                                ? Icons.visibility_off
-                                : Icons.visibility,
-                            color: Colors.grey,
+                            _obscurePassword ? Icons.visibility_off : Icons.visibility, color: Colors.grey,
                           ),
                           onPressed: () {
                             setState(() {

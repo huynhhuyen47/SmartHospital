@@ -1,16 +1,11 @@
 import '../../../models/user_model.dart';
-import '../../../services/firebase/auth_service.dart';
-import '../../../services/firebase/firestore_service.dart';
+import '../../../services/mock_auth_service.dart';
 
 class ProfileController {
-  final AuthService _authService = AuthService();
-  final FirestoreService _firestoreService = FirestoreService();
+  final MockAuthService _mockAuthService = MockAuthService();
 
   Future<UserModel?> getUserProfile() async {
-    final user = _authService.currentUser;
-    if (user != null) {
-      return await _firestoreService.getUserProfile(user.uid);
-    }
-    return null;
+    // Lấy thông tin từ MockAuthService (RAM) thay vì gọi Firestore
+    return _mockAuthService.currentUser;
   }
 }
