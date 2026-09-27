@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "313459219809",
+    "project_id": "smarthospital-nlu",
+    "storage_bucket": "smarthospital-nlu.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:313459219809:android:8025a35f8714bba80cb920",
+        "android_client_info": {
+          "package_name": "com.smarthospital.smarthospital"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC7jfxbkT9IZzjPu3rQQNQRod3Lqix43S4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
