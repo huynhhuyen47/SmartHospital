@@ -147,7 +147,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                             ),
                             const SizedBox(width: 8),
                             Text(
-                              'Thời gian khám: ${appt.dateTime.contains('.') ? appt.dateTime.split('.').first : appt.dateTime}',
+                              'Thời gian khám: ${appt.dateTime.toString().contains('.') ? appt.dateTime.toString().split('.').first : appt.dateTime.toString()}',
                               style: const TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w500,
