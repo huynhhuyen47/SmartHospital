@@ -4,6 +4,7 @@ import '../../../shared/theme/app_colors.dart';
 import '../controllers/appointment_controller.dart';
 import '../widgets/booking_stepper.dart';
 import '../widgets/appointment_summary.dart';
+import 'package:smarthospital/services/notifications/notification_service.dart';
 
 class AppointmentConfirmationScreen extends StatefulWidget {
   const AppointmentConfirmationScreen({super.key});
@@ -169,7 +170,18 @@ class _AppointmentConfirmationScreenState
                         ),
                         padding: const EdgeInsets.symmetric(vertical: 14),
                       ),
-                      onPressed: () {
+                      onPressed: () async {
+                        try {
+                          await notificationService.showNow(
+                            id: DateTime.now().millisecondsSinceEpoch ~/ 1000,
+                            title: 'Đặt lịch khám thành công!',
+                            body: 'Bác sĩ: ${controller.displayDoctor} - ${controller.displayDepartment} (${controller.displayTime} ngày ${controller.displayDate})',
+                          );
+                        } catch (e) {
+                          debugPrint('Lỗi thông báo: $e');
+                        }
+
+                        if (!context.mounted) return;
                         Navigator.pop(modalContext);
                         Navigator.pushNamed(context, AppRoutes.payment);
                       },

@@ -11,7 +11,6 @@ class RegisterScreen extends StatefulWidget {
 }
 
 class _RegisterScreenState extends State<RegisterScreen> {
-
   final _formKey = GlobalKey<FormState>();
   final _passwordController = TextEditingController();
   final _fullNameController = TextEditingController();
@@ -27,29 +26,16 @@ class _RegisterScreenState extends State<RegisterScreen> {
     if (_formKey.currentState!.validate()) {
       setState(() => _isLoading = true);
 
-      // Default password for simplicity in this demo based on UI
-      // In a real app, there should be a password field in registration
-      // String defaultPassword = 'Password123@';
-
-      bool success = await _authController.register(
-        fullName: _fullNameController.text.trim(),
-        dob: _dobController.text.trim(),
-        cccd: _cccdController.text.trim(),
-        phone: _phoneController.text.trim(),
-        // password: defaultPassword,
-        password: _passwordController.text,
-        context: context,
-      );
+      // Giả lập đăng ký nhanh với dữ liệu cứng, không phụ thuộc database
+      await Future.delayed(const Duration(milliseconds: 300));
 
       setState(() => _isLoading = false);
 
-      if (success) {
-        if (!mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Đăng ký thành công! Hãy đăng nhập.')),
-        );
-        Navigator.of(context).pop(); // Quay lại trang đăng nhập
-      }
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Đăng ký thành công! Hãy đăng nhập.')),
+      );
+      Navigator.of(context).pop(); // Quay lại trang đăng nhập
     }
   }
 
@@ -66,29 +52,63 @@ class _RegisterScreenState extends State<RegisterScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFE8F5E9),
+      backgroundColor: AppColors.background,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 40.0),
+          padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 30.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
+              // Logo Bệnh viện
+              Container(
+                width: 75,
+                height: 75,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colors.white,
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.primary.withOpacity(0.15),
+                      blurRadius: 10,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
+                ),
+                padding: const EdgeInsets.all(6),
+                child: ClipOval(
+                  child: Image.asset(
+                    'assets/images/logo.png',
+                    fit: BoxFit.contain,
+                    errorBuilder: (_, __, ___) => const Icon(
+                      Icons.local_hospital,
+                      size: 40,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
               const Text(
                 'SMART HOSPITAL',
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: AppColors.primaryDark,
+                style: TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.primary,
+                  letterSpacing: 0.5,
                 ),
                 textAlign: TextAlign.center,
               ),
+              const SizedBox(height: 4),
               const Text(
-                'Smart hospital', style: TextStyle(fontSize: 12, color: Colors.grey),
-              ),
-              const SizedBox(height: 24),
-              const Text(
-                'ĐĂNG KÝ TÀI KHOẢN',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.black87,
+                'ĐĂNG KÝ TÀI KHOẢN MỚI',
+                style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black87,
                 ),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 20),
+
               // Form box
               Container(
                 padding: const EdgeInsets.all(24.0),
@@ -211,31 +231,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           return null;
                         },
                       ),
-                      const SizedBox(height: 16),
-                      // Nút quét QR
-                      Container(
-                        width: double.infinity,
-                        height: 50,
-                        decoration: BoxDecoration(
-                          border: Border.all(color: AppColors.primaryDark),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: TextButton.icon(
-                          onPressed: () {},
-                          icon: const Icon(
-                            Icons.qr_code_scanner,
-                            color: AppColors.primaryDark,
-                          ),
-                          label: const Text(
-                            'Quét QR CCCD/phiếu khám',
-                            style: TextStyle(
-                              color: AppColors.primaryDark,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 24),
 
                       SizedBox(
                         width: double.infinity,
@@ -243,7 +239,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         child: ElevatedButton(
                           onPressed: _isLoading ? null : _handleRegister,
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.primaryDark,
+                            backgroundColor: AppColors.primary,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
                             ),
@@ -253,10 +249,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                   color: Colors.white,
                                 )
                               : const Text(
-                                  'Tiếp tục',
+                                  'Đăng ký',
                                   style: TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.bold,
+                                    color: Colors.white,
                                   ),
                                 ),
                         ),
@@ -274,7 +271,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 child: const Text(
                   'Bạn đã có tài khoản? Đăng nhập ngay',
                   style: TextStyle(
-                    color: AppColors.primaryDark,
+                    color: AppColors.primary,
                     fontWeight: FontWeight.bold,
                   ),
                 ),

@@ -1,5 +1,6 @@
 ﻿import 'package:flutter/material.dart';
 import 'package:smarthospital/shared/theme/app_colors.dart';
+import 'package:intl/intl.dart';
 import '../../../app/routes.dart';
 import '../controllers/appointment_controller.dart';
 import '../widgets/booking_stepper.dart';
@@ -13,27 +14,57 @@ class SelectDateScreen extends StatefulWidget {
 }
 
 class _SelectDateScreenState extends State<SelectDateScreen> {
-  final List<Map<String, String>> dates = [
-    {'dayOfWeek': 'Hôm nay', 'date': '13/9', 'fullDate': '13/9/2026'},
-    {'dayOfWeek': 'Ngày mai', 'date': '14/9', 'fullDate': '14/9/2026'},
-    {'dayOfWeek': 'T3', 'date': '15/9', 'fullDate': '15/9/2026'},
-    {'dayOfWeek': 'T4', 'date': '16/9', 'fullDate': '16/9/2026'},
-  ];
+  // 1. Khai báo Controller là thuộc tính của State (không khởi tạo lại trong build)
+  late final AppointmentController _controller;
+  late final List<Map<String, String>> dates;
 
-  Future<void> _openSelectTimeBottomSheet() async {
-    final controller = AppointmentController();
-    if (controller.selectedDate == null) return;
+  @override
+  void initState() {
+    super.initState();
+    _controller = AppointmentController();
+    dates = _generateDates();
+  }
 
-    final String? timeResult = await showModalBottomSheet<String>(
+  /// Hàm khởi tạo danh sách ngày linh hoạt theo ngày thực tế
+  List<Map<String, String>> _generateDates({int daysCount = 7}) {
+    final List<Map<String, String>> generatedList = [];
+    final DateTime now = DateTime.now();
+
+    for (int i = 0; i < daysCount; i++) {
+      final DateTime currentDate = now.add(Duration(days: i));
+
+      String dayOfWeek;
+      if (i == 0) {
+        dayOfWeek = 'Hôm nay';
+      } else if (i == 1) {
+        dayOfWeek = 'Ngày mai';
+      } else {
+        // Định dạng thứ: T2, T3, T4, T5, T6, T7, CN
+        final int weekday = currentDate.weekday;
+        dayOfWeek = (weekday == DateTime.sunday) ? 'CN' : 'T${weekday + 1}';
+      }
+
+      generatedList.add({
+        'dayOfWeek': dayOfWeek,
+        'date': DateFormat('d/M').format(currentDate),           // Ví dụ: 22/9
+        'fullDate': DateFormat('dd/MM/yyyy').format(currentDate), // Ví dụ: 22/09/2026
+      });
+    }
+
+    return generatedList;
+  }
+
+  /// Mở BottomSheet/Màn hình chọn giờ khám
+  void _openSelectTimeBottomSheet() {
+    showModalBottomSheet(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (modalContext) => const SelectTimeScreen(),
-    );
-
-    if (timeResult != null) {
+      builder: (context) => const SelectTimeScreen(),
+    ).then((_) {
+      // Refresh lại giao diện khi chọn xong giờ
       setState(() {});
-    }
+    });
   }
 
   @override
@@ -86,7 +117,7 @@ class _SelectDateScreenState extends State<SelectDateScreen> {
                     ],
                   ),
                   const SizedBox(height: 4),
-                  // Đọc Getter chuẩn từ Controller (View không làm toán logic ghép chuỗi)
+                  // Đọc Getter chuẩn từ Controller
                   Text('Bệnh nhân: ${controller.displayPatientName}', style: const TextStyle(color: Colors.grey, fontSize: 13)),
                   Text('${controller.selectedMethod ?? 'Theo chuyên khoa'}: ${controller.displayDoctor != 'Chưa chọn bác sĩ' ? controller.displayDoctor : controller.displayDepartment}', style: const TextStyle(color: Colors.grey, fontSize: 13)),
                   const SizedBox(height: 20),
@@ -97,21 +128,28 @@ class _SelectDateScreenState extends State<SelectDateScreen> {
                   ),
                   const SizedBox(height: 10),
 
-                  // Danh sách các thẻ Ngày
-                  Row(
-                    children: dates.map((item) {
-                      final isSelected = controller.selectedDate == item['fullDate'];
-                      return Expanded(
-                        child: GestureDetector(
+                  // Sửa: Dùng SingleChildScrollView chiều ngang để vuốt 7 ngày không bị tràn màn hình (Overflow)
+                  SizedBox(
+                    height: 70,
+                    child: ListView.builder(
+                      scrollDirection: Axis.horizontal,
+                      itemCount: dates.length,
+                      itemBuilder: (context, index) {
+                        final item = dates[index];
+                        final isSelected = _controller.selectedDate == item['fullDate'];
+
+                        return GestureDetector(
                           onTap: () {
                             setState(() {
-                              controller.selectedDate = item['fullDate'];
-                              controller.selectedTime = null;
+                              _controller.selectedDate = item['fullDate'];
+                              _controller.selectedTime = null;
                             });
                           },
-                          child: Container(
-                            margin: const EdgeInsets.symmetric(horizontal: 4),
-                            padding: const EdgeInsets.symmetric(vertical: 12),
+                          child: AnimatedContainer(
+                            duration: const Duration(milliseconds: 200),
+                            width: 72,
+                            margin: const EdgeInsets.only(right: 8),
+                            padding: const EdgeInsets.symmetric(vertical: 10),
                             decoration: BoxDecoration(
                               color: isSelected ? AppColors.primary : Colors.white,
                               borderRadius: BorderRadius.circular(12),
@@ -120,6 +158,7 @@ class _SelectDateScreenState extends State<SelectDateScreen> {
                               ),
                             ),
                             child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Text(
                                   item['dayOfWeek']!,
@@ -133,16 +172,16 @@ class _SelectDateScreenState extends State<SelectDateScreen> {
                                   item['date']!,
                                   style: TextStyle(
                                     fontWeight: FontWeight.bold,
-                                    fontSize: 15,
+                                    fontSize: 14,
                                     color: isSelected ? Colors.white : Colors.black87,
                                   ),
                                 ),
                               ],
                             ),
                           ),
-                        ),
-                      );
-                    }).toList(),
+                        );
+                      },
+                    ),
                   ),
                   const SizedBox(height: 24),
 
@@ -230,7 +269,7 @@ class _SelectDateScreenState extends State<SelectDateScreen> {
             ),
           ),
 
-          // 3. Thanh nút bấm chuyển bước (Dùng Getter kiểm tra điều kiện)
+          // 3. Thanh nút bấm chuyển bước
           Container(
             padding: const EdgeInsets.all(16.0),
             color: Colors.white,

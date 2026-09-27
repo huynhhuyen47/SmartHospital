@@ -1,51 +1,70 @@
 import 'package:flutter/material.dart';
+
+import '../../../data/repositories/appointment_repository.dart';
 import '../../../models/appointment_model.dart';
 
 class AppointmentTicketController extends ChangeNotifier {
-  AppointmentModel? appointment;
-  bool isCancelling = false;
-  bool isCancelled = false;
+  final _repo = AppointmentRepository();
 
-  void initData(AppointmentModel? data) {
-    if (appointment == null && !isCancelled) {
-      appointment = data ?? AppointmentModel(
-        appointmentId: 'AP51620260919-000002',
-        treatmentCode: '000007224943',
-        patientId: 'UID123',
-        patientName: 'Nguyễn Ngọc Phương Uyên',
-        doctorId: 'DOC123',
-        doctorName: 'LÊ VĂN HIỆP',
-        department: 'Tiêu Hóa',
-        dateTime: DateTime(2026, 9, 19, 6, 15),
-        fee: 300000,
-        status: 'Đã xác nhận',
-        symptoms: 'tgg',
-      );
-    }
+  bool isCancelling = false;
+
+  bool get isCancelled {
+    if (_appointmentId == null) return false;
+    final apt = _repo.getById(_appointmentId!);
+    return apt?.status == 'Đã hủy';
   }
 
-  // 2. Logic xử lý hủy lịch (Control)
+  String? _appointmentId;
+
+  /// Lấy lịch hẹn trực tiếp từ Repository (luôn mới nhất).
+  AppointmentModel? get appointment =>
+      _appointmentId != null ? _repo.getById(_appointmentId!) : null;
+
+  void initData(AppointmentModel? data) {
+    if (data != null) {
+      _appointmentId = data.appointmentId;
+      // Đảm bảo appointment này tồn tại trong repo
+      if (_repo.getById(data.appointmentId) == null) {
+        _repo.addAppointment(data);
+      }
+    } else if (_appointmentId == null) {
+      // Lấy lịch hẹn MỚI NHẤT từ repo (index 0 vì addAppointment insert vào đầu)
+      final list = _repo.appointments;
+      if (list.isNotEmpty) {
+        _appointmentId = list.first.appointmentId;
+      }
+    }
+    // Lắng nghe repo để rebuild UI khi repo thay đổi (hủy lịch từ màn hình khác)
+    _repo.removeListener(_onRepoChanged); // tránh đăng ký trùng
+    _repo.addListener(_onRepoChanged);
+  }
+
+  void _onRepoChanged() {
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _repo.removeListener(_onRepoChanged);
+    super.dispose();
+  }
+
+  /// Hủy lịch hẹn — delegate xuống Repository.
   Future<bool> cancelAppointment() async {
+    if (_appointmentId == null) return false;
+
     isCancelling = true;
-    notifyListeners(); // Báo cho View cập nhật giao diện thành Loading
+    notifyListeners();
 
     try {
-      // TODO: Thay thế bằng lệnh update Firestore thực tế
-      // await FirebaseFirestore.instance.collection('appointments').doc(appointment!.appointmentId).update({'status': 'Đã hủy'});
-
-      // Giả lập độ trễ mạng
-      await Future.delayed(const Duration(seconds: 2));
-
+      final success = await _repo.cancelAppointment(_appointmentId!);
       isCancelling = false;
-      isCancelled = true;
-      appointment = null; // Lịch hẹn biến mất khỏi màn hình
       notifyListeners();
-      return true; // Trả về true báo hiệu hủy thành công
-
+      return success;
     } catch (e) {
       isCancelling = false;
       notifyListeners();
-      return false; // Trả về false nếu lỗi mạng/database
+      return false;
     }
   }
 }

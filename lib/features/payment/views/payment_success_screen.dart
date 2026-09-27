@@ -1,14 +1,40 @@
 import 'package:flutter/material.dart';
+
 import '../../../app/routes.dart';
+import '../../../data/repositories/appointment_repository.dart';
 import '../../../models/appointment_model.dart';
 import '../../../shared/theme/app_colors.dart';
 
-class PaymentSuccessScreen extends StatelessWidget {
+class PaymentSuccessScreen extends StatefulWidget {
   const PaymentSuccessScreen({super.key});
 
   @override
+  State<PaymentSuccessScreen> createState() => _PaymentSuccessScreenState();
+}
+
+class _PaymentSuccessScreenState extends State<PaymentSuccessScreen> {
+  AppointmentModel? _appointment;
+  bool _added = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_added) {
+      _added = true;
+      _appointment =
+          ModalRoute.of(context)?.settings.arguments as AppointmentModel?;
+      // Lưu lịch hẹn mới vào repo — chỉ chạy đúng 1 lần
+      if (_appointment != null) {
+        AppointmentRepository().addAppointment(_appointment!);
+      }
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final appointment = ModalRoute.of(context)?.settings.arguments as AppointmentModel?;
+    final appointment =
+        _appointment ??
+        (ModalRoute.of(context)?.settings.arguments as AppointmentModel?);
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -43,7 +69,11 @@ class PaymentSuccessScreen extends StatelessWidget {
               Text(
                 'Giao dịch viện phí của bạn đã được ghi nhận thành công trên hệ thống SmartHospital.',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 14, color: Colors.grey.shade600, height: 1.4),
+                style: TextStyle(
+                  fontSize: 14,
+                  color: Colors.grey.shade600,
+                  height: 1.4,
+                ),
               ),
               const SizedBox(height: 32),
               if (appointment != null) ...[
@@ -71,7 +101,9 @@ class PaymentSuccessScreen extends StatelessWidget {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.primary,
                     padding: const EdgeInsets.symmetric(vertical: 16),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(30),
+                    ),
                   ),
                   onPressed: () {
                     Navigator.pushNamed(
@@ -83,22 +115,39 @@ class PaymentSuccessScreen extends StatelessWidget {
                   icon: const Icon(Icons.qr_code, color: Colors.white),
                   label: const Text(
                     'Xem Vé Khám Điện Tử',
-                    style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
               ),
               const SizedBox(height: 12),
+              // TextButton(
+              //   onPressed: () {
+              //     Navigator.pushNamedAndRemoveUntil(
+              //       context,
+              //       AppRoutes.home,
+              //       (route) => false,
+              //     );
+              //   },
+
+              // child: const Text(
+              //   'Về Trang Chủ',
+              //   style: TextStyle(color: AppColors.primaryDark, fontWeight: FontWeight.bold),
+              // ),
               TextButton(
                 onPressed: () {
-                  Navigator.pushNamedAndRemoveUntil(
-                    context,
-                    AppRoutes.home,
-                    (route) => false,
-                  );
+                  // Xóa tất cả màn hình đặt lịch/thanh toán và quay về Shell ban đầu
+                  Navigator.popUntil(context, (route) => route.isFirst);
                 },
                 child: const Text(
                   'Về Trang Chủ',
-                  style: TextStyle(color: AppColors.primaryDark, fontWeight: FontWeight.bold),
+                  style: TextStyle(
+                    color: AppColors.primaryDark,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
             ],
@@ -114,11 +163,16 @@ class PaymentSuccessScreen extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label, style: TextStyle(color: Colors.grey.shade600, fontSize: 13)),
-          Text(value, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+          Text(
+            label,
+            style: TextStyle(color: Colors.grey.shade600, fontSize: 13),
+          ),
+          Text(
+            value,
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+          ),
         ],
       ),
     );
   }
 }
-

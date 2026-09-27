@@ -51,21 +51,38 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFE8F5E9),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: const Color(0xFFE8F5E9),
-        elevation: 0,
+        backgroundColor: Colors.white,
+        elevation: 0.5,
         title: Row(
           children: [
-            const Icon(Icons.local_hospital, color: AppColors.primaryDark, size: 30),
-            const SizedBox(width: 8),
+            Container(
+              width: 36,
+              height: 36,
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+              ),
+              child: ClipOval(
+                child: Image.asset(
+                  'assets/images/logo.png',
+                  fit: BoxFit.contain,
+                  errorBuilder: (_, __, ___) => const Icon(
+                    Icons.local_hospital,
+                    color: AppColors.primary,
+                    size: 28,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(width: 10),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: const [
                 Text(
                   'SMART HOSPITAL',
                   style: TextStyle(
-                    color: AppColors.primaryDark,
+                    color: AppColors.primary,
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
                   ),
@@ -83,11 +100,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.notifications_none, color: AppColors.primaryDark),
+            icon: const Icon(Icons.notifications_none, color: AppColors.primary),
             onPressed: () {},
           ),
           IconButton(
-            icon: const Icon(Icons.qr_code_scanner, color: AppColors.primaryDark),
+            icon: const Icon(Icons.qr_code_scanner, color: AppColors.primary),
             onPressed: () {},
           ),
         ],
@@ -128,13 +145,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                   const SnackBar(content: Text('Tính năng chỉnh sửa đang được phát triển')),
                                 );
                               },
-                              icon: const Icon(Icons.edit, size: 16, color: AppColors.primaryDark),
+                              icon: const Icon(Icons.edit, size: 16, color: AppColors.primary),
                               label: const Text(
                                 'Chỉnh sửa',
-                                style: TextStyle(color: AppColors.primaryDark),
+                                style: TextStyle(color: AppColors.primary),
                               ),
                               style: TextButton.styleFrom(
-                                backgroundColor: AppColors.primaryDark.withOpacity(0.1),
+                                backgroundColor: AppColors.primaryLight,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(20),
                                 ),

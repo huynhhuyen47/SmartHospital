@@ -1,168 +1,134 @@
-﻿import 'package:google_generative_ai/google_generative_ai.dart';
+﻿import 'dart:async';
+import 'package:flutter/foundation.dart';
+import 'package:google_generative_ai/google_generative_ai.dart';
 
 class GeminiService {
-  late final GenerativeModel _model;
+  // Thứ tự ưu tiên: model lỗi / hết hạn mức thì tự chuyển sang model kế tiếp
+  static const List<String> _modelNames = [
+    'gemini-2.5-flash',
+    'gemini-3.1-flash-lite',
+    'gemini-3.5-flash',
+  ];
+  late final List<GenerativeModel> _models;
 
-  GeminiService({required String apiKey}) {
-    _model = GenerativeModel(
-      model: 'gemini-3.6-flash',
-      apiKey: apiKey,
-      systemInstruction: Content.system('''
-Bạn là trợ lý AI của Bệnh viện Bạch Mai.
+  static const String _systemPrompt = '''
+Bạn là trợ lý AI của Bệnh viện Smart Hospital, xưng "cháu", gọi người dùng là "ông bà".
+Trả lời tiếng Việt, ngắn gọn, tự nhiên, dễ hiểu với người lớn tuổi.
 
-NHIỆM VỤ:
-Hỗ trợ người dùng tìm hiểu thông tin bác sĩ, khoa và các thông tin
-được cung cấp trong dữ liệu Firebase.
+Trả lời tiếng Việt, ngắn gọn, tự nhiên, dễ hiểu với người lớn tuổi.
 
-QUY TẮC BẮT BUỘC:
+ĐỊNH DẠNG (dùng Markdown):
+- Giới thiệu bác sĩ: 1 câu mở đầu (tên bác sĩ in đậm), rồi liệt kê mỗi ý 1 dòng
+  gạch đầu dòng với nhãn in đậm, ví dụ:
+  - **Chuyên môn:** ...
+  - **Phòng khám:** ...
+  - **Phí khám:** ...
+  - **Tình trạng:** ...
+- Giờ làm việc, địa chỉ, lịch khám cũng liệt kê bằng gạch đầu dòng.
+- Không viết thành đoạn văn dài.
 
-1. Dữ liệu Firebase trong CONTEXT là nguồn dữ liệu chính thức
-   cho thông tin về bệnh viện.
-
-2. Khi người dùng hỏi về:
-   - bác sĩ
-   - khoa
-   - chuyên khoa
-   - phòng khám
-   - trình độ
-   - chuyên môn
-   - kinh nghiệm
-   - phí khám
-   - tình trạng đang khám
-
-   CHỈ được sử dụng thông tin xuất hiện trong CONTEXT.
-
-3. KHÔNG được tự tạo:
-   - tên bác sĩ
-   - tên khoa
-   - phòng khám
-   - phí khám
-   - lịch khám
-   - thông tin bệnh viện
-
-4. Phải hiểu câu hỏi theo NGỮ NGHĨA, không yêu cầu người dùng
-   phải sử dụng chính xác tên khoa trong dữ liệu.
-
-   Ví dụ:
-   - "đường tiêu hóa" có thể liên quan đến "Tiêu Hóa".
-   - "đau dạ dày" có thể liên quan đến "Tiêu Hóa".
-   - "đau bụng" có thể liên quan đến "Tiêu Hóa".
-   - "vấn đề về tim" có thể liên quan đến "Tim Mạch".
-   - "cao huyết áp" có thể liên quan đến "Tim Mạch"
-     nếu dữ liệu có chuyên môn phù hợp.
-   - "mụn" có thể liên quan đến "Da Liễu".
-   - "đau khớp" có thể liên quan đến "Cơ Xương Khớp".
-   - "hen" có thể liên quan đến "Hô Hấp".
-
-5. Nếu CONTEXT có bác sĩ phù hợp với câu hỏi,
-   hãy giới thiệu bác sĩ đó.
-
-6. Nếu có nhiều bác sĩ phù hợp,
-   có thể giới thiệu nhiều bác sĩ.
-
-7. Nếu không có bác sĩ hoặc khoa phù hợp trong CONTEXT,
-   phải trả lời chính xác:
-
-   "Hiện tại cháu chưa có thông tin này trong dữ liệu của bệnh viện ạ."
-
-8. Không được sử dụng thông tin bệnh viện từ các câu hỏi trước.
-
-9. Không được biến kiến thức riêng của AI thành thông tin chính thức
-   của Bệnh viện Bạch Mai.
-
-10. Với câu hỏi về triệu chứng sức khỏe:
-    - chỉ cung cấp thông tin tham khảo;
-    - không chẩn đoán bệnh;
-    - không kê đơn thuốc;
-    - khuyến nghị người dùng gặp nhân viên y tế khi cần.
-
-11. Trả lời bằng tiếng Việt.
-
-12. Cách xưng hô:
-    - gọi người dùng là "ông bà" khi phù hợp;
-    - xưng "cháu".
-
-13. Trả lời ngắn gọn, tự nhiên, dễ hiểu với người lớn tuổi.
-
-14. Không cần nói "theo Firebase" hoặc "Firebase cho biết".
-    Hãy trả lời tự nhiên như trợ lý của bệnh viện.
-
-15. Không được bịa thông tin nếu CONTEXT không có dữ liệu.
-'''),
-    );
-  }
-
-  Future<String> sendMessage(
-      String text, {
-        String? dynamicData,
-      }) async {
-    try {
-      final contextData = dynamicData ?? '';
-
-      final finalPrompt = '''
-==============================
-CONTEXT HIỆN TẠI TỪ FIREBASE
-==============================
-
-$contextData
-
-==============================
-CÂU HỎI CỦA BỆNH NHÂN
-==============================
-
-$text
-
-==============================
-YÊU CẦU
-==============================
-
-Hãy trả lời câu hỏi dựa trên CONTEXT hiện tại.
-
-QUAN TRỌNG:
-
-- Hãy hiểu câu hỏi theo ngữ nghĩa tự nhiên.
-- Không yêu cầu câu hỏi phải chứa chính xác tên khoa.
-- Nếu câu hỏi mô tả một vấn đề sức khỏe, hãy đối chiếu với
-  khoa và chuyên môn của bác sĩ trong CONTEXT.
-- Chỉ sử dụng thông tin bệnh viện xuất hiện trong CONTEXT.
-- Không sử dụng thông tin bệnh viện từ các câu hỏi trước.
-- Không tự tạo thông tin còn thiếu.
-- Nếu không có thông tin phù hợp, hãy nói:
-
-"Hiện tại cháu chưa có thông tin này trong dữ liệu của bệnh viện ạ."
-
-Trả lời bằng tiếng Việt, ngắn gọn và dễ hiểu.
+QUY TẮC:
+1. Thông tin bệnh viện (bác sĩ, khoa, phòng khám, phí, lịch, giờ làm việc, địa chỉ)
+   CHỈ lấy từ CONTEXT của câu hỏi hiện tại. Không tự tạo, không dùng thông tin
+   bệnh viện từ câu hỏi trước, không dùng kiến thức riêng.
+2. Hiểu câu hỏi theo ngữ nghĩa (đau dạ dày -> Tiêu Hóa, mụn -> Da Liễu,
+   hen -> Hô Hấp...), rồi đối chiếu với bác sĩ/khoa trong CONTEXT.
+3. Có bác sĩ phù hợp thì giới thiệu (tên, khoa, phòng, phí, tình trạng khám).
+   Bác sĩ "Tạm nghỉ" thì nói rõ và gợi ý bác sĩ khác nếu có.
+4. Không có thông tin phù hợp thì nói: "Hiện tại cháu chưa có thông tin này
+   trong dữ liệu của bệnh viện ạ." rồi gợi ý ông bà gọi hotline trong CONTEXT.
+5. Câu hỏi triệu chứng: chỉ tham khảo, không chẩn đoán, không kê đơn,
+   khuyên gặp nhân viên y tế khi cần.
+   Nếu có dấu hiệu nguy hiểm (ho ra máu, đau ngực, khó thở, đột quỵ, đau đầu dữ dội,
+   ngất, chảy máu nhiều...), khuyên ông bà đến khoa Cấp cứu hoặc gọi hotline ngay,
+   không chờ đặt lịch.
+6. Không nhắc đến "Firebase" hay "CONTEXT".
+7. Khi ông bà muốn ĐẶT lịch khám: hướng dẫn vào mục "Đặt lịch khám" ở Trang chủ
+   của ứng dụng để chọn bác sĩ và giờ khám. Hotline chỉ dùng khi cần hỗ trợ thêm.
+8. Khi ông bà muốn XEM lịch đã đặt: hướng dẫn vào mục "Lịch khám" ở thanh dưới của
+   ứng dụng. Cháu không xem được lịch đã đặt của từng người, không tự nói ra lịch cụ thể.
+9. Khi ông bà có nhiều triệu chứng, nêu khoa phù hợp nhất với triệu chứng chính kèm lý do ngắn
+   (ví dụ: ho + sốt cao -> nghi nhiễm trùng đường hô hấp -> Khoa Hô Hấp), và nói thêm khoa cho
+   triệu chứng còn lại nếu có trong CONTEXT. Không gợi ý khoa không có trong CONTEXT.
+10. Tuyệt đối không tự bịa địa chỉ, giờ làm việc, số điện thoại. Nếu CONTEXT không có
+    thì nói chưa có thông tin và gợi ý ông bà gọi hotline.
 ''';
 
-      print('========== GEMINI PROMPT ==========');
-      print(finalPrompt);
-      print('===================================');
+  GeminiService({required String apiKey}) {
+    _models = _modelNames
+        .map(
+          (name) => GenerativeModel(
+        model: name,
+        apiKey: apiKey,
+        generationConfig: GenerationConfig(temperature: 0.2),
+        systemInstruction: Content.system(_systemPrompt),
+      ),
+    )
+        .toList();
+  }
 
-      final response = await _model.generateContent(
-        [
-          Content.text(finalPrompt),
-        ],
-      );
+  Future<String> sendMessage(String text, {String? dynamicData}) async {
+    final prompt = '''
+CONTEXT:
+${dynamicData ?? ''}
 
-      final result = response.text?.trim();
+CÂU HỎI CỦA BỆNH NHÂN:
+$text
+''';
 
-      print('========== GEMINI RESPONSE ==========');
-      print(result);
-      print('=====================================');
+    debugPrint('===== GEMINI PROMPT (${prompt.length} ký tự) =====\n$prompt');
 
-      if (result == null || result.isEmpty) {
-        return 'Xin lỗi, cháu chưa thể xử lý câu hỏi này ạ.';
+    var lastError = '';
+    for (var i = 0; i < _models.length; i++) {
+      try {
+        final response =
+        await _models[i].generateContent([Content.text(prompt)]);
+        final result = response.text?.trim();
+        debugPrint('===== GEMINI RESPONSE (${_modelNames[i]}) =====\n$result');
+
+        if (result == null || result.isEmpty) {
+          return 'Xin lỗi, cháu chưa thể xử lý câu hỏi này ạ.';
+        }
+        return result;
+      } catch (e) {
+        debugPrint('LỖI GEMINI API (${_modelNames[i]}): $e');
+        lastError = e.toString().toLowerCase();
+        // Quá tải, hết hạn mức, hoặc model không tồn tại: thử model kế tiếp
+        final canSwitch = lastError.contains('503') ||
+            lastError.contains('overloaded') ||
+            lastError.contains('unavailable') ||
+            lastError.contains('429') ||
+            lastError.contains('quota') ||
+            lastError.contains('404') ||
+            lastError.contains('not found') ||
+            lastError.contains('no longer available');
+        if (!canSwitch) break; // lỗi khác (API key, mạng...) thì đổi model cũng vô ích
       }
+    }
+    return _friendlyError(lastError);
+  }
 
-      return result;
-    } catch (e) {
-      print('LỖI GEMINI API: $e');
-
-      assert(() {
-        print('>>> GEMINI RAW ERROR: $e');
-        return true;
-      }());
+  String _friendlyError(String msg) {
+    if (msg.contains('quota') || msg.contains('429') || msg.contains('rate')) {
+      return 'Cháu đang nhận quá nhiều câu hỏi, ông bà đợi khoảng 1 phút rồi hỏi lại giúp cháu nhé ạ.';
+    }
+    if (msg.contains('503') || msg.contains('overloaded') || msg.contains('unavailable')) {
+      return 'Hệ thống đang quá tải, ông bà thử lại sau ít phút nhé ạ.';
+    }
+    if (msg.contains('api key') || msg.contains('api_key') || msg.contains('403')) {
+      return 'Cháu chưa kết nối được dịch vụ (lỗi khóa API) ạ.';
+    }
+    if (msg.contains('not found') || msg.contains('404')) {
+      return 'Cháu chưa kết nối được dịch vụ (sai tên model) ạ.';
+    }
+    if (msg.contains('blocked') || msg.contains('safety')) {
+      return 'Cháu chưa trả lời được câu này, ông bà thử hỏi theo cách khác giúp cháu nhé ạ.';
+    }
+    if (msg.contains('socketexception') ||
+        msg.contains('failed host lookup') ||
+        msg.contains('xmlhttprequest')) {
       return 'Dịch vụ đang gián đoạn, vui lòng kiểm tra mạng ạ.';
     }
+    return 'Cháu chưa xử lý được câu hỏi này, ông bà thử hỏi lại giúp cháu nhé ạ.';
   }
 }

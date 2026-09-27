@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:smarthospital/features/maps/controllers/maps_controller.dart';
-import 'package:smarthospital/features/notification/views/notification_screen.dart';
 import 'package:smarthospital/shared/theme/app_colors.dart';
 
 class MapsScreen extends StatefulWidget {
@@ -48,15 +47,6 @@ class _MapsScreenState extends State<MapsScreen> {
         backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
         actions: [
-          IconButton(
-            icon: const Icon(Icons.notifications),
-            onPressed: () => Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (_) => const NotificationScreen(),
-              ),
-            ),
-          ),
           IconButton(
             icon: const Icon(Icons.refresh),
             onPressed: _loadHospitals,

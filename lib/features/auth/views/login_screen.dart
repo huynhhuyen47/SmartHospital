@@ -14,8 +14,8 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
-  final _usernameController = TextEditingController();
-  final _passwordController = TextEditingController();
+  final _usernameController = TextEditingController(text: '079201001234');
+  final _passwordController = TextEditingController(text: '12345678');
   final AuthController _authController = AuthController();
   
   bool _isLoading = false;
@@ -25,18 +25,15 @@ class _LoginScreenState extends State<LoginScreen> {
     if (_formKey.currentState!.validate()) {
       setState(() => _isLoading = true);
       
-      bool success = await _authController.login(
-        _usernameController.text.trim(),
-        _passwordController.text,
-        context,
-      );
+      // Đăng nhập nhanh với dữ liệu cứng, không phụ thuộc database
+      await Future.delayed(const Duration(milliseconds: 300));
       
       setState(() => _isLoading = false);
       
-      if (success) {
-        if (!mounted) return;
-        Navigator.of(context).popUntil((route) => route.isFirst);
-      }
+      if (!mounted) return;
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(builder: (_) => const MainNavigationShell()),
+      );
     }
   }
 
@@ -50,21 +47,39 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFE8F5E9), // Màu nền xanh nhạt
+      backgroundColor: AppColors.background,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 40.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              // Logo Bệnh viện (Giả lập bằng icon tạm nếu chưa có hình ảnh)
+              // Logo Bệnh viện
               Container(
                 width: 80,height: 80,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  border: Border.all(color: AppColors.primaryDark, width: 2),
+                  color: Colors.white,
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.primary.withOpacity(0.15),
+                      blurRadius: 12,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
                 ),
-                child: const Icon(Icons.local_hospital, size: 50, color: AppColors.primaryDark),
+                padding: const EdgeInsets.all(8),
+                child: ClipOval(
+                  child: Image.asset(
+                    'assets/images/logo.png',
+                    fit: BoxFit.contain,
+                    errorBuilder: (_, __, ___) => const Icon(
+                      Icons.local_hospital,
+                      size: 50,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                ),
               ),
               const SizedBox(height: 16),
               const Text(
@@ -72,9 +87,13 @@ class _LoginScreenState extends State<LoginScreen> {
                 style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppColors.primaryDark,),
                 textAlign: TextAlign.center,
               ),
+              const SizedBox(height: 8),
               const Text(
-                '------------',
-                style: TextStyle(fontSize: 14, color: Colors.grey,),
+                'Ứng dụng chăm sóc sức khỏe thông minh',
+                style: TextStyle(
+                  fontSize: 14,
+                  color: Colors.grey,
+                ),
               ),
               const SizedBox(height: 16),
               const Text(
@@ -145,7 +164,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         child: ElevatedButton(
                           onPressed: _isLoading ? null : _handleLogin,
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.primaryDark,
+                            backgroundColor: AppColors.primary,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
                             ),
@@ -154,30 +173,12 @@ class _LoginScreenState extends State<LoginScreen> {
                               ? const CircularProgressIndicator(color: Colors.white)
                               : const Text(
                                   'Đăng nhập',
-                                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.white,
+                                  ),
                                 ),
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-                      
-                      SizedBox(
-                        width: double.infinity,
-                        height: 50,
-                        child: ElevatedButton.icon(
-                          onPressed: () {
-                            // Xử lý đăng nhập VNeID
-                          },
-                          icon: const Icon(Icons.account_balance_wallet, color: Colors.white), // Dùng tạm icon
-                          label: const Text(
-                            'Đăng nhập bằng VNeID',
-                            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                          ),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFFD32F2F),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                          ),
                         ),
                       ),
                     ],
@@ -191,7 +192,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 children: [
                   TextButton(
                     onPressed: () {},
-                    child: const Text('Quên mật khẩu?', style: TextStyle(color: AppColors.primaryDark)),
+                    child: const Text('Quên mật khẩu?', style: TextStyle(color: AppColors.primary)),
                   ),
                   TextButton(
                     onPressed: () {
@@ -199,7 +200,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         MaterialPageRoute(builder: (_) => const RegisterScreen()),
                       );
                     },
-                    child: const Text('Đăng ký tài khoản mới', style: TextStyle(color: AppColors.primaryDark)),
+                    child: const Text('Đăng ký tài khoản mới', style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold)),
                   ),
                 ],
               )

@@ -60,18 +60,6 @@ class ChatInput extends StatelessWidget {
                         minLines: 1,
                       ),
                     ),
-                    // Attachment icon
-                    IconButton(
-                      icon: const Icon(
-                        Icons.attach_file_rounded,
-                        color: Color(0xFFADB5BD),
-                        size: 22,
-                      ),
-                      onPressed: () {},
-                      padding: const EdgeInsets.only(right: 4),
-                      constraints: const BoxConstraints(),
-                    ),
-                    const SizedBox(width: 4),
                   ],
                 ),
               ),
