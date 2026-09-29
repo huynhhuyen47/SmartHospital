@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:smarthospital/features/notification/views/notification_screen.dart';
+import '../../../app/routes.dart';
 import '../../../models/user_model.dart';
 import '../../../shared/theme/app_colors.dart';
 import '../controllers/profile_controller.dart';
@@ -55,11 +57,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0.5,
+        centerTitle: false,
+        titleSpacing: NavigationToolbar.kMiddleSpacing,
         title: Row(
           children: [
             Container(
-              width: 36,
-              height: 36,
+              width: 40,
+              height: 40,
               decoration: const BoxDecoration(
                 shape: BoxShape.circle,
               ),
@@ -70,7 +74,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   errorBuilder: (_, __, ___) => const Icon(
                     Icons.local_hospital,
                     color: AppColors.primary,
-                    size: 28,
+                    size: 32,
                   ),
                 ),
               ),
@@ -83,15 +87,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   'SMART HOSPITAL',
                   style: TextStyle(
                     color: AppColors.primary,
-                    fontSize: 16,
+                    fontSize: 17,
                     fontWeight: FontWeight.bold,
+                    height: 1.2,
                   ),
                 ),
                 Text(
                   'THÔNG TIN TÀI KHOẢN',
                   style: TextStyle(
                     color: Colors.grey,
-                    fontSize: 10,
+                    fontSize: 12,
                   ),
                 ),
               ],
@@ -101,7 +106,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
         actions: [
           IconButton(
             icon: const Icon(Icons.notifications_none, color: AppColors.primary),
-            onPressed: () {},
+            // onPressed: () {},
+            onPressed: () => Navigator.pushNamed(context, AppRoutes.notification),
           ),
           IconButton(
             icon: const Icon(Icons.qr_code_scanner, color: AppColors.primary),

@@ -60,9 +60,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               // Logo Bệnh viện
-              Container(
-                width: 75,
-                height: 75,
+              Container(width: 75, height: 75,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: Colors.white,
@@ -90,10 +88,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               const SizedBox(height: 12),
               const Text(
                 'SMART HOSPITAL',
-                style: TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.primary,
+                style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppColors.primary,
                   letterSpacing: 0.5,
                 ),
                 textAlign: TextAlign.center,
@@ -101,10 +96,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               const SizedBox(height: 4),
               const Text(
                 'ĐĂNG KÝ TÀI KHOẢN MỚI',
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black87,
+                style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.black87,
                 ),
               ),
               const SizedBox(height: 20),
@@ -118,8 +110,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withOpacity(0.05),
-                      blurRadius: 10,
-                      offset: const Offset(0, 5),
+                      blurRadius: 10, offset: const Offset(0, 5),
                     ),
                   ],
                 ),
@@ -154,8 +145,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         child: Padding(
                           padding: EdgeInsets.only(top: 4.0, right: 8.0),
                           child: Text(
-                            '0/10',
-                            style: TextStyle(fontSize: 10, color: Colors.grey),
+                            '0/10', style: TextStyle(fontSize: 10, color: Colors.grey),
                           ),
                         ),
                       ),
@@ -176,8 +166,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         child: Padding(
                           padding: EdgeInsets.only(top: 4.0, right: 8.0),
                           child: Text(
-                            '0/20',
-                            style: TextStyle(fontSize: 10, color: Colors.grey),
+                            '0/20', style: TextStyle(fontSize: 10, color: Colors.grey),
                           ),
                         ),
                       ),
@@ -198,8 +187,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         child: Padding(
                           padding: EdgeInsets.only(top: 4.0, right: 8.0),
                           child: Text(
-                            '0/10',
-                            style: TextStyle(fontSize: 10, color: Colors.grey),
+                            '0/10', style: TextStyle(fontSize: 10, color: Colors.grey),
                           ),
                         ),
                       ),

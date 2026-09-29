@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/layouts/main_navigation_shell.dart';
 import '../../../shared/theme/app_colors.dart';
 import '../controllers/auth_controller.dart';
 import '../widgets/auth_text_field.dart';
@@ -57,26 +58,18 @@ class _LoginScreenState extends State<LoginScreen> {
               // Logo Bệnh viện
               Container(
                 width: 80,height: 80,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: Colors.white,
+                decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.white,
                   boxShadow: [
                     BoxShadow(
-                      color: AppColors.primary.withOpacity(0.15),
-                      blurRadius: 12,
-                      offset: const Offset(0, 4),
+                      color: AppColors.primary.withOpacity(0.15), blurRadius: 12, offset: const Offset(0, 4),
                     ),
                   ],
                 ),
                 padding: const EdgeInsets.all(8),
                 child: ClipOval(
                   child: Image.asset(
-                    'assets/images/logo.png',
-                    fit: BoxFit.contain,
-                    errorBuilder: (_, __, ___) => const Icon(
-                      Icons.local_hospital,
-                      size: 50,
-                      color: AppColors.primary,
+                    'assets/images/logo.png', fit: BoxFit.contain,
+                    errorBuilder: (_, __, ___) => const Icon(Icons.local_hospital, size: 50, color: AppColors.primary,
                     ),
                   ),
                 ),
@@ -90,9 +83,7 @@ class _LoginScreenState extends State<LoginScreen> {
               const SizedBox(height: 8),
               const Text(
                 'Ứng dụng chăm sóc sức khỏe thông minh',
-                style: TextStyle(
-                  fontSize: 14,
-                  color: Colors.grey,
+                style: TextStyle(fontSize: 14, color: Colors.grey,
                 ),
               ),
               const SizedBox(height: 16),
@@ -139,9 +130,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         prefixIcon: Icons.lock_outline,
                         obscureText: _obscurePassword,
                         suffixIcon: IconButton(
-                          icon: Icon(
-                            _obscurePassword ? Icons.visibility_off : Icons.visibility,
-                            color: Colors.grey,
+                          icon: Icon(_obscurePassword ? Icons.visibility_off : Icons.visibility, color: Colors.grey,
                           ),
                           onPressed: () {
                             setState(() {
@@ -159,13 +148,10 @@ class _LoginScreenState extends State<LoginScreen> {
                       const SizedBox(height: 24),
                       
                       SizedBox(
-                        width: double.infinity,
-                        height: 50,
+                        width: double.infinity, height: 50,
                         child: ElevatedButton(
                           onPressed: _isLoading ? null : _handleLogin,
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.primary,
-                            shape: RoundedRectangleBorder(
+                          style: ElevatedButton.styleFrom(backgroundColor: AppColors.primary, shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
                             ),
                           ),
@@ -173,10 +159,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               ? const CircularProgressIndicator(color: Colors.white)
                               : const Text(
                                   'Đăng nhập',
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.white,
+                                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white,
                                   ),
                                 ),
                         ),
