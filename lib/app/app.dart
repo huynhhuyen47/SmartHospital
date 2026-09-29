@@ -11,7 +11,7 @@ class SmartHospitalApp extends StatelessWidget {
       title: 'Smart Hospital',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
-      initialRoute: AppRoutes.main,
+      initialRoute: AppRoutes.main,//profile,
       onGenerateRoute: AppRoutes.onGenerateRoute,
     );
   }
